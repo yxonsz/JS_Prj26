@@ -1,0 +1,178 @@
+/* 화면 뷰 전환 카드 */
+.auth-card {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 32px 24px;
+}
+
+.auth-card.active {
+  display: flex;
+}
+
+/* 폼 컨텐츠 영역 (PC 및 대형 화면에서도 너무 벌어지지 않게 가로폭 제한) */
+.logo-area, 
+.header-nav, 
+.welcome-text, 
+.auth-form, 
+.auth-links {
+  width: 100%;
+  max-width: 480px; /* 대형 화면 대응용 정렬 영역 */
+}
+
+/* 로고 및 서비스 타이틀 */
+.logo-area {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.logo-icon {
+  font-size: 52px;
+  margin-bottom: 12px;
+}
+
+.app-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 6px;
+}
+
+.app-subtitle {
+  font-size: 14px;
+  color: var(--text-sub);
+}
+
+/* 회원가입 상단 헤더 및 뒤로가기 */
+.header-nav {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.btn-back {
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: var(--primary-color);
+  cursor: pointer;
+  padding-right: 12px;
+}
+
+.header-nav h2 {
+  font-size: 20px;
+  color: var(--primary-color);
+}
+
+.welcome-text {
+  margin-bottom: 24px;
+}
+
+.welcome-text h3 {
+  font-size: 22px;
+  color: var(--text-main);
+}
+
+.welcome-text p {
+  font-size: 14px;
+  color: var(--text-sub);
+  margin-top: 4px;
+}
+
+/* 폼 요소 */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.input-group input {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background-color: var(--card-bg);
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+  border-color: var(--primary-color);
+}
+
+/* input과 버튼이 한 줄에 있는 구조 (중복확인용) */
+.input-with-btn {
+  display: flex;
+  gap: 8px;
+}
+
+.input-with-btn input {
+  flex: 1;
+}
+
+/* 버튼 스타일 */
+.btn-primary {
+  width: 100%;
+  padding: 16px;
+  background-color: var(--primary-color);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+  padding: 0 18px;
+  background-color: var(--secondary-color);
+  color: var(--primary-color);
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* 하단 유틸리티 링크 */
+.auth-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  font-size: 14px;
+}
+
+.auth-links a {
+  color: var(--text-sub);
+  text-decoration: none;
+}
+
+.auth-links .divider {
+  color: var(--border-color);
+}
