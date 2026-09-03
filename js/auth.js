@@ -1,82 +1,103 @@
-document.addEventListener('DOMContentLoaded', () => {
-  // DOM 요소 참조
-  const loginView = document.getElementById('login-view');
-  const signupView = document.getElementById('signup-view');
+// 로그인 및 회원가입 
 
-  const goToSignupBtn = document.getElementById('go-to-signup');
-  const goToLoginBtn = document.getElementById('go-to-login');
+document.addEventListener('DOMContentLoaded', function() {
 
-  const loginForm = document.getElementById('login-form');
-  const signupForm = document.getElementById('signup-form');
-  const checkEmailBtn = document.getElementById('btn-check-email');
+    const loginView = document.getElementById('login-view');
+    const signupView = document.getElementById('signup-view');
 
-  let isEmailChecked = false; // 이메일 중복 확인 여부
+    const loginForm = document.getElementById('login-form');
+    const signupForm = document.getElementById('signup-form');
 
-  // 1. 화면 전환 (로그인 <-> 회원가입)
-  goToSignupBtn.addEventListener('click', (e) => {
-    e.preventDefault();
-    loginView.classList.remove('active');
-    signupView.classList.add('active');
-  });
+    const goToSignup = document.getElementById('go-to-signup');
+    const goToLogin = document.getElementById('go-to-login');
 
-  goToLoginBtn.addEventListener('click', () => {
-    signupView.classList.remove('active');
-    loginView.classList.add('active');
-  });
+    const checkEmailBtn = document.getElementById('btn-check-email');
 
-  // 2. 이메일 중복 확인 버튼 클릭시
-  checkEmailBtn.addEventListener('click', () => {
-    const email = document.getElementById('signup-email').value;
-    if (!email) {
-      alert('이메일을 입력해 주세요.');
-      return;
-    }
 
-    // TODO: Supabase 또는 DB 중복 확인 연동 예정
-    alert('사용 가능한 이메일입니다!');
-    isEmailChecked = true;
-  });
+    // 회원가입 화면
+    goToSignup.addEventListener('click', function(e) {
+        e.preventDefault();
 
-  // 3. 회원가입 폼 제출
-  signupForm.addEventListener('submit', (e) => {
-    e.preventDefault();
+        loginView.classList.remove('active');
+        signupView.classList.add('active');
+    });
 
-    const password = document.getElementById('signup-password').value;
-    const passwordConfirm = document.getElementById('signup-password-confirm').value;
-    const dogName = document.getElementById('dog-name').value;
 
-    if (!isEmailChecked) {
-      alert('이메일 중복 확인을 먼저 진행해 주세요.');
-      return;
-    }
+    // 로그인 화면
+    goToLogin.addEventListener('click', function() {
 
-    if (password !== passwordConfirm) {
-      alert('비밀번호가 일치하지 않습니다.');
-      return;
-    }
+        signupView.classList.remove('active');
+        loginView.classList.add('active');
 
-    // 임시 로컬스토리지 저장 (반려견 이름 연동용)
-    localStorage.setItem('dogName', dogName);
+    });
 
-    alert(`회원가입이 완료되었습니다! ${dogName}와(과) 함께 산책을 시작해보세요.`);
-    
-    // 회원가입 성공 후 로그인 화면으로 이동
-    signupView.classList.remove('active');
-    loginView.classList.add('active');
-  });
 
-  // 4. 로그인 폼 제출
-  loginForm.addEventListener('submit', (e) => {
-    e.preventDefault();
+    // 이메일 중복 확인
+    checkEmailBtn.addEventListener('click', function() {
 
-    const email = document.getElementById('login-email').value;
-    const password = document.getElementById('login-password').value;
+        const email = document.getElementById('signup-email').value;
 
-    if (email && password) {
-      // TODO: Supabase Auth 로그인 처리
-      alert('로그인 성공! 메인 화면으로 이동합니다.');
-      // app.html (산책 날씨 메인 화면)으로 이동
-      window.location.href = 'app.html';
-    }
-  });
+        if (email == '') {
+            alert('이메일을 입력해주세요.');
+        }
+        else {
+            alert('사용 가능한 이메일입니다.');
+        }
+
+    });
+
+
+    // 회원가입
+    signupForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const email = document.getElementById('signup-email').value;
+        const password = document.getElementById('signup-password').value;
+        const passwordConfirm = document.getElementById('signup-password-confirm').value;
+        const dogName = document.getElementById('dog-name').value;
+
+
+        if (email == '') {
+            alert('이메일을 입력해주세요.');
+        }
+        else if (password == '') {
+            alert('비밀번호를 입력해주세요.');
+        }
+        else if (password != passwordConfirm) {
+            alert('비밀번호가 다릅니다.');
+        }
+        else if (dogName == '') {
+            alert('반려견 이름을 입력해주세요.');
+        }
+        else {
+            localStorage.setItem('dogName', dogName);
+
+            alert('회원가입이 완료되었습니다.');
+
+            signupView.classList.remove('active');
+            loginView.classList.add('active');
+        }
+
+    });
+
+
+    // 로그인
+    loginForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const email = document.getElementById('login-email').value;
+        const password = document.getElementById('login-password').value;
+
+
+        if (email == '' || password == '') {
+            alert('이메일과 비밀번호를 입력해주세요.');
+        }
+        else {
+            alert('로그인 성공!');
+
+            window.location.href = 'app.html';
+        }
+
+    });
+
 });
