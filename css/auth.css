@@ -176,3 +176,7 @@
 .auth-links .divider {
   color: var(--border-color);
 }
+
+.input-group label {
+  color: var(--primary-color);
+}
