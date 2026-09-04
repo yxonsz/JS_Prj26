@@ -16,14 +16,14 @@
   display: flex;
 }
 
-/* 폼 컨텐츠 영역 (PC 및 대형 화면에서도 너무 벌어지지 않게 가로폭 제한) */
+/* 폼 컨텐츠 부분 */
 .logo-area, 
 .header-nav, 
 .welcome-text, 
 .auth-form, 
 .auth-links {
   width: 100%;
-  max-width: 480px; /* 대형 화면 대응용 정렬 영역 */
+  max-width: 480px;
 }
 
 /* 로고 및 서비스 타이틀 */
@@ -119,7 +119,7 @@
   border-color: var(--primary-color);
 }
 
-/* input과 버튼이 한 줄에 있는 구조 (중복확인용) */
+/* 중복확인용 */
 .input-with-btn {
   display: flex;
   gap: 8px;
