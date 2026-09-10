@@ -2,14 +2,7 @@
 
 document.addEventListener('DOMContentLoaded', function() {
 
-    // 반려견 이름 가져오기
-    const dogName = document.getElementById('dog-name');
 
-    const savedName = localStorage.getItem('dogName');
-
-    if (savedName != null) {
-        dogName.textContent = savedName;
-    }
 
 
     // 날씨 정보

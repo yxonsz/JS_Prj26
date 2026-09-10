@@ -70,7 +70,6 @@ document.addEventListener('DOMContentLoaded', function() {
             alert('반려견 이름을 입력해주세요.');
         }
         else {
-            localStorage.setItem('dogName', dogName);
 
             alert('회원가입이 완료되었습니다.');
 
