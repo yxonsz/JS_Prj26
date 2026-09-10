@@ -1,0 +1,300 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+
+    min-height: 100vh;
+
+    background-color: #f3f3f3;
+
+    font-family: Arial, sans-serif;
+    color: #654321;
+}
+
+
+/* 전체 앱 */
+.app {
+    width: 100%;
+    max-width: 1100px;
+    min-height: 100vh;
+
+    margin: 0 auto;
+
+    background-color: #fffdf9;
+}
+
+/* 상단 */
+header {
+    height: 80px;
+
+    padding: 0 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-bottom: 2px solid #eee4d8;
+}
+
+header h1 {
+    margin: 0;
+
+    font-size: 30px;
+}
+
+.bell {
+    border: none;
+
+    background: none;
+
+    font-size: 25px;
+
+    cursor: pointer;
+}
+
+
+/* 메인 */
+main {
+    width: 850px;
+    max-width: 90%;
+
+    margin: 0 auto;
+
+    padding: 25px 0;
+}
+
+
+/* 인사 */
+.greeting {
+    display: flex;
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+.profile {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-right: 18px;
+
+    border-radius: 50%;
+
+    background-color: #f5eee6;
+
+    font-size: 32px;
+}
+
+.greeting h2 {
+    margin: 0 0 5px;
+
+    font-size: 26px;
+}
+
+.greeting p {
+    margin: 0;
+
+    font-size: 17px;
+}
+
+
+/* 날씨 */
+.weather-card {
+    width: 100%;
+
+    padding: 25px 35px;
+
+    text-align: center;
+
+    border-radius: 30px;
+
+    background-color: #b08d6b;
+
+    color: white;
+
+    box-shadow: 0 6px 12px rgba(80, 50, 30, 0.15);
+}
+
+.weather-icon {
+    font-size: 50px;
+}
+
+.temperature {
+    margin: 5px 0;
+
+    font-size: 48px;
+    font-weight: bold;
+}
+
+.weather-text {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+
+/* 미세먼지, 습도, 강수량 */
+.weather-info {
+    display: flex;
+    justify-content: space-around;
+
+    margin-top: 20px;
+    padding: 14px;
+
+    border-radius: 18px;
+
+    background-color: rgba(255, 255, 255, 0.35);
+}
+
+.weather-info div {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    text-align: center;
+}
+
+.weather-info span {
+    font-size: 13px;
+}
+
+.weather-info strong {
+    font-size: 16px;
+}
+
+
+/* 산책 상태, 멘트 */
+.walk-status {
+    width: 100%;
+
+    margin-top: 20px;
+    padding: 18px 20px;
+
+    text-align: center;
+
+    border: 2px solid #ead8c4;
+    border-radius: 22px;
+
+    background-color: #fbf3ea;
+}
+
+.walk-status h2 {
+    margin: 0 0 8px;
+
+    font-size: 20px;
+}
+
+.walk-status p {
+    margin: 4px 0;
+
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+
+/* 추천 시간 */
+.recommend {
+    text-align: center;
+}
+
+.recommend h3 {
+    margin-bottom: 8px;
+}
+
+.recommend p {
+    margin: 0;
+}
+
+
+/* 산책 버튼 */
+.walk-button {
+    width: 100%;
+    height: 55px;
+
+    margin-top: 18px;
+
+    border: none;
+    border-radius: 30px;
+
+    background-color: #94683a;
+
+    color: white;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+/* 하단 */
+nav {
+    width: 100%;
+    height: 80px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 140px;
+
+    border-top: 2px solid #eee4d8;
+
+    background-color: #fffdf9;
+}
+
+.menu {
+    border: none;
+    background: none;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 4px;
+
+    color: #c4a98b;
+
+    font-size: 23px;
+
+    cursor: pointer;
+}
+
+.menu span {
+    font-size: 13px;
+}
+
+.menu.active {
+    color: #94683a;
+}
+
+
+/* 작은 화면으로 하면 */
+@media (max-width: 700px) {
+    header {
+        padding: 0 20px;
+    }
+    
+    header h1 {
+        font-size: 24px;
+    }
+
+    main {
+        max-width: 92%;
+    }
+
+    .weather-card {
+        padding: 20px;
+    }
+
+    nav {
+        gap: 50px;
+    }
+
+}

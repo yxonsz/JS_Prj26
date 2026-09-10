@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오늘 산책해?</title>
+
+    <link rel="stylesheet" href="css/app.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- 상단 -->
+        <header>
+            <h1>🐾 오늘 산책해?</h1>
+            <button class="bell">🔔</button>
+        </header>
+
+
+        <!-- 메인 -->
+        <main>
+
+            <!-- 인사 -->
+            <section class="greeting">
+
+                <div class="profile">
+                    🐶
+                </div>
+
+                <div>
+                    <h2>안녕, <span id="dog-name">초코</span>야!</h2>
+                    <p>오늘 산책 가볼까? 🐾</p>
+                </div>
+
+            </section>
+
+
+            <!-- 날씨 -->
+            <section class="weather-card">
+
+                <div class="weather-icon" id="weather-icon">
+                    ☀️
+                </div>
+
+                <div class="temperature">
+                    <span id="temperature">22</span>°C
+                </div>
+
+                <div class="weather-text">
+                    <span id="weather">구름 조금</span>
+                    (체감 <span id="feels-like">23</span>°C)
+                </div>
+
+
+                <!-- 환경 정보 -->
+                <div class="weather-info">
+
+                    <div>
+                        <span>미세먼지</span>
+                        <strong id="dust">좋음 😊</strong>
+                    </div>
+
+                    <div>
+                        <span>습도</span>
+                        <strong id="humidity">45% 💧</strong>
+                    </div>
+
+                    <div>
+                        <span>강수</span>
+                        <strong id="rain">0% ☔</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- 산책 상태 -->
+            <section class="walk-status" id="walk-status">
+
+                <h2 id="status-title">
+                    🙂 산책 지수 90점!
+                </h2>
+
+                <p id="status-text">
+                    선선하고 무난한 날씨예요.<br>
+                    그늘진 곳을 중심으로 산책해 주세요!
+                </p>
+
+            </section>
+
+
+            <!-- 추천 시간 -->
+            <section class="recommend">
+
+                <h3>⏰ 추천 산책 시간</h3>
+
+                <p id="recommend-time">
+                    오전 9시 ~ 오전 11시
+                </p>
+
+            </section>
+
+
+            <!-- 산책 버튼 -->
+            <button class="walk-button" id="walk-button">
+                산책하러 가기 🐕
+            </button>
+
+        </main>
+
+
+        <!-- 하단 메뉴 -->
+        <nav>
+
+            <button class="menu active" onclick="location.href='app.html'">
+                🏠
+                <span>홈</span>
+            </button>
+
+            <button class="menu" onclick="location.href='record.html'">
+                ☷
+                <span>기록</span>
+            </button>
+
+            <button class="menu" onclick="location.href='badge.html'">
+                🏅
+                <span>배지</span>
+            </button>
+
+            <button class="menu" onclick="location.href='profile.html'">
+                🐕
+                <span>프로필</span>
+            </button>
+
+        </nav>
+
+    </div>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>

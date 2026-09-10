@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>오늘 산책해? - 로그인 및 회원가입</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <script src="js/auth.js"></script>
+  <div class="mobile-container">
+    
+    <!-- ================= 1. 로그인 화면 ================= -->
+    <section id="login-view" class="auth-card active">
+      <div class="logo-area">
+        <div class="logo-icon">🐾</div>
+        <h1 class="app-title">오늘 산책해?</h1>
+        <p class="app-subtitle">반려동물을 위한 스마트한 산책 기록 서비스</p>
+      </div>
+
+      <form id="login-form" class="auth-form">
+        <div class="input-group">
+          <label for="login-email">이메일</label>
+          <input type="email" id="login-email" placeholder="example@email.com" required>
+        </div>
+
+        <div class="input-group">
+          <label for="login-password">비밀번호</label>
+          <input type="password" id="login-password" placeholder="비밀번호를 입력해 주세요" required>
+        </div>
+
+        <button type="submit" class="btn-primary">로그인하기 🐾</button>
+      </form>
+
+      <div class="auth-links">
+        <a href="#" id="btn-find-pw">비밀번호 찾기</a>
+        <span class="divider">|</span>
+        <a href="#" id="go-to-signup">회원가입</a>
+      </div>
+    </section>
+
+
+    <!-- ================= 2. 회원가입 화면 ================= -->
+    <section id="signup-view" class="auth-card">
+      <div class="header-nav">
+        <button id="go-to-login" class="btn-back">‹</button>
+        <h2>회원가입</h2>
+      </div>
+
+      <div class="welcome-text">
+        <h3>반가워요!</h3>
+        <p>우리 아이 산책을 시작해볼까요? 🐾</p>
+      </div>
+
+      <form id="signup-form" class="auth-form">
+        <!-- 이메일 입력 + 중복확인 -->
+        <div class="input-group">
+          <label for="signup-email">이메일</label>
+          <div class="input-with-btn">
+            <input type="email" id="signup-email" placeholder="example@email.com" required>
+            <button type="button" id="btn-check-email" class="btn-secondary">중복확인</button>
+          </div>
+        </div>
+
+        <!-- 비밀번호 -->
+        <div class="input-group">
+          <label for="signup-password">비밀번호</label>
+          <input type="password" id="signup-password" placeholder="6자리 이상 입력해주세요" minlength="6" required>
+        </div>
+
+        <!-- 비밀번호 확인 -->
+        <div class="input-group">
+          <label for="signup-password-confirm">비밀번호 확인</label>
+          <input type="password" id="signup-password-confirm" placeholder="비밀번호를 한 번 더 입력해주세요" required>
+        </div>
+
+        <!-- 반려견 이름 -->
+        <div class="input-group">
+          <label for="dog-name">반려견 이름</label>
+          <input type="text" id="dog-name" placeholder="예: 초코, 보리" required>
+        </div>
+        <button type="submit" class="btn-primary">가입 완료하기 🐾</button>
+      </form>
+      <div class="auth-links">
+        <span>이미 계정이 있으신가요?</span>
+        <a href="#" id="go-to-login-2">로그인하러 가기</a>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
