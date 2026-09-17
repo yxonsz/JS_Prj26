@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', function() {
         else {
             alert('로그인 성공!');
 
-            window.location.href = 'app.html';
+            window.location.href = 'html/app.html';
         }
 
     });
