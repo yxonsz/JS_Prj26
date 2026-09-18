@@ -3,16 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>오늘 산책해?</title>
+    <title>오늘 산책해? - 산책 기록</title>
     <link rel="stylesheet" href="../css/record.css">
 </head>
-
 <body>
     <div class="app">
         <header>
-            <div>
-                <h1>🐾 오늘 산책해?</h1>
-            </div>
+            <h1>🐾 오늘 산책해?</h1>
             <button class="header-icon" type="button" aria-label="알림">🔔</button>
         </header>
 
@@ -26,7 +23,7 @@
                 <div class="section-heading">
                     <h2><span id="record-count">0</span>개의 기록</h2>
                 </div>
-                <div class="record-list" id="record-list"></div>
+                <div class="record-list" id="record-list" aria-live="polite"></div>
             </section>
         </main>
 
@@ -111,11 +108,11 @@
                     <div class="form-group">
                         <span class="form-label">오늘의 만족도</span>
                         <div class="star-rating-picker" id="star-picker" role="radiogroup" aria-label="만족도 선택">
-                            <i data-rating="1" role="radio" aria-label="1점">★</i>
-                            <i data-rating="2" role="radio" aria-label="2점">★</i>
-                            <i data-rating="3" role="radio" aria-label="3점">★</i>
-                            <i data-rating="4" role="radio" aria-label="4점">★</i>
-                            <i data-rating="5" role="radio" aria-label="5점">★</i>
+                            <i data-rating="1" role="radio" aria-label="1점" tabindex="0">★</i>
+                            <i data-rating="2" role="radio" aria-label="2점" tabindex="0">★</i>
+                            <i data-rating="3" role="radio" aria-label="3점" tabindex="0">★</i>
+                            <i data-rating="4" role="radio" aria-label="4점" tabindex="0">★</i>
+                            <i data-rating="5" role="radio" aria-label="5점" tabindex="0">★</i>
                         </div>
                     </div>
                     <button class="submit-btn" type="submit">기록 저장하기</button>
