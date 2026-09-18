@@ -1,11 +1,126 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>오늘 산책해? - 산책 기록</title>
+    <link rel="stylesheet" href="../css/record.css">
 </head>
 <body>
-    산책기록 화면입니다
+    <div class="app">
+        <header>
+            <h1>🐾 오늘 산책해?</h1>
+            <button class="header-icon" type="button" aria-label="알림">🔔</button>
+        </header>
+
+        <main>
+            <section class="record-summary" aria-label="산책 기록 요약">
+                <h2>📖 우리의 산책 기록</h2>
+                <button class="add-record-btn" id="open-add-btn" type="button" aria-label="새 산책 기록 추가">＋</button>
+            </section>
+
+            <section class="records-section">
+                <div class="section-heading">
+                    <h2><span id="record-count">0</span>개의 기록</h2>
+                </div>
+                <div class="record-list" id="record-list" aria-live="polite"></div>
+            </section>
+        </main>
+
+        <nav class="bottom-nav" aria-label="주요 메뉴">
+            <a href="app.html" class="nav-item"><span>🏠</span><span>홈</span></a>
+            <a href="record.html" class="nav-item active" aria-current="page"><span>☷</span><span>기록</span></a>
+            <a href="badge.html" class="nav-item"><span>🏅</span><span>배지</span></a>
+            <a href="profile.html" class="nav-item"><span>🐕</span><span>프로필</span></a>
+        </nav>
+
+        <div class="modal-overlay" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+            <div class="modal-container">
+                <div class="modal-header">
+                    <div>
+                        <p class="modal-kicker">산책 기록</p>
+                        <h2 class="modal-title" id="detail-title">기록 상세</h2>
+                    </div>
+                    <button class="close-btn" id="close-detail-btn" type="button" aria-label="상세 보기 닫기">×</button>
+                </div>
+
+                <div class="detail-box">
+                    <div class="detail-item">
+                        <span class="detail-label">📅 날짜와 시간</span>
+                        <strong class="detail-value" id="detail-datetime"></strong>
+                    </div>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">⏱ 산책 시간</span>
+                            <strong class="detail-value" id="detail-duration"></strong>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">📍 장소</span>
+                            <strong class="detail-value" id="detail-location"></strong>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">⭐ 만족도</span>
+                        <strong class="detail-value detail-stars" id="detail-stars"></strong>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">📝 메모</span>
+                        <p class="detail-memo-box" id="detail-memo"></p>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" id="close-detail-action-btn" type="button">닫기</button>
+                    <button class="btn btn-primary" id="edit-record-btn" type="button">수정하기</button>
+                    <button class="btn btn-danger" id="delete-record-btn" type="button">삭제</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="form-modal" role="dialog" aria-modal="true" aria-labelledby="form-modal-title">
+            <div class="modal-container">
+                <div class="modal-header">
+                    <div>
+                        <p class="modal-kicker">오늘 산책해?</p>
+                        <h2 class="modal-title" id="form-modal-title">새로운 산책 기록</h2>
+                    </div>
+                    <button class="close-btn" id="close-form-btn" type="button" aria-label="기록 작성 닫기">×</button>
+                </div>
+
+                <form id="record-form">
+                    <input type="hidden" id="record-index" value="-1">
+                    <div class="form-group">
+                        <label class="form-label" for="input-datetime">날짜와 시간</label>
+                        <input class="form-control" id="input-datetime" type="datetime-local" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="input-duration">산책 시간(분)</label>
+                        <input class="form-control" id="input-duration" type="number" min="1" max="600" placeholder="예: 30" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="input-location">장소</label>
+                        <input class="form-control" id="input-location" type="text" placeholder="예: 동네 멍멍공원" maxlength="40">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="input-memo">메모</label>
+                        <textarea class="form-control" id="input-memo" placeholder="오늘 산책은 어땠나요?" maxlength="300"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <span class="form-label">오늘의 만족도</span>
+                        <div class="star-rating-picker" id="star-picker" role="radiogroup" aria-label="만족도 선택">
+                            <i data-rating="1" role="radio" aria-label="1점" tabindex="0">★</i>
+                            <i data-rating="2" role="radio" aria-label="2점" tabindex="0">★</i>
+                            <i data-rating="3" role="radio" aria-label="3점" tabindex="0">★</i>
+                            <i data-rating="4" role="radio" aria-label="4점" tabindex="0">★</i>
+                            <i data-rating="5" role="radio" aria-label="5점" tabindex="0">★</i>
+                        </div>
+                    </div>
+                    <button class="submit-btn" type="submit">기록 저장하기</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/record.js"></script>
 </body>
 </html>
