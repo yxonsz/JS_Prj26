@@ -1,0 +1,119 @@
+:root {
+    --profile-bg: #fffdf9;
+    --profile-brown: #6c482a;
+    --profile-muted: #a9917c;
+    --profile-line: #eee4d8;
+    --profile-soft: #f5eee6;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    min-height: 100%;
+    margin: 0;
+    background: #f3f3f3;
+    color: var(--profile-brown);
+    font-family: Arial, "Apple SD Gothic Neo", sans-serif;
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+.profile-app {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    margin: 0 auto;
+    overflow: hidden;
+    background: var(--profile-bg);
+    box-shadow: 0 0 30px rgba(0, 0, 0, .1);
+}
+
+.profile-header {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    border-bottom: 2px solid var(--profile-line);
+}
+
+.profile-header h1 { margin: 0; font-size: 18px; }
+.paw-mark { font-size: 19px; }
+.notification-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--profile-brown);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.profile-main { padding: 17px 16px 96px; }
+.profile-section h2 { margin: 0 0 30px; font-size: 16px; }
+.profile-section h2 span { margin-right: 6px; font-size: 15px; }
+
+.avatar-area { display: flex; flex-direction: column; align-items: center; margin-bottom: 18px; }
+.dog-avatar {
+    position: relative;
+    width: 91px;
+    height: 91px;
+    display: grid;
+    place-items: center;
+    border: 3px solid #ecd8c5;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(92, 59, 31, .12);
+}
+.dog-face { font-size: 40px; filter: grayscale(1); }
+.photo-preview { display: none; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.dog-avatar.has-photo .photo-preview { display: block; }
+.dog-avatar.has-photo .dog-face, .dog-avatar.has-photo .glasses { display: none; }
+.glasses { position: absolute; top: 31px; display: flex; gap: 4px; }
+.glasses i { width: 22px; height: 20px; display: block; border: 3px solid #222; border-radius: 7px; background: rgba(255,255,255,.15); }
+.glasses::after { content: ''; position: absolute; top: 7px; left: 20px; width: 8px; border-top: 3px solid #222; }
+.photo-button {
+    margin-top: 10px;
+    padding: 5px 9px;
+    border: 1px solid #ead9c7;
+    border-radius: 14px;
+    background: #fff;
+    color: var(--profile-brown);
+    font-size: 11px;
+    font-weight: bold;
+}
+.photo-input { display: none; }
+
+.profile-card {
+    width: 100%;
+    padding: 20px;
+    border: 2px solid #f0e6dc;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(92, 59, 31, .04);
+}
+.profile-details { margin: 0; }
+.profile-details div { display: flex; justify-content: space-between; padding: 0 0 14px; margin-bottom: 14px; border-bottom: 1px solid #f1e8df; }
+.profile-details div:last-child { margin-bottom: 0; border-bottom: 0; }
+.profile-details dt, .profile-details dd { margin: 0; font-size: 13px; font-weight: bold; }
+.profile-details dd { color: #3d2b20; }
+.edit-button, .save-button { width: 100%; height: 49px; border: 0; border-radius: 13px; font-weight: bold; }
+.edit-button { margin-top: 6px; background: #f5eadf; color: var(--profile-brown); }
+.edit-button span { margin-left: 4px; font-size: 18px; }
+
+.edit-panel { padding: 0; border: 0; box-shadow: none; }
+.field-row { display: flex; gap: 13px; }
+.field { flex: 1; margin-bottom: 13px; }
+.field label { display: block; margin: 0 0 6px 3px; font-size: 12px; font-weight: bold; }
+.field input { width: 100%; height: 42px; padding: 0 12px; border: 2px solid #f0e5da; border-radius: 13px; outline: 0; color: #3d2b20; background: #fff; font-size: 13px; }
+.field input:focus { border-color: #c8a88b; }
+.save-button { margin-top: 0; background: var(--profile-brown); color: #fff; box-shadow: 0 3px 5px rgba(70, 43, 24, .2); }
+.save-button span { margin-left: 4px; font-size: 18px; }
+
+.bottom-nav { position: fixed; bottom: 0; left: 50%; z-index: 100; width: min(100%, 430px); height: 64px; transform: translateX(-50%); display: flex; align-items: center; justify-content: space-around; border-top: 2px solid var(--profile-line); background: rgba(255,253,249,.98); }
+.nav-item { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: transparent; color: #c4a98b; font-size: 18px; line-height: normal; }
+.nav-item span { font-size: 10px; }
+.nav-item.active { color: #94683a; }
+
+@media (min-width: 431px) { .profile-app { min-height: 760px; } }

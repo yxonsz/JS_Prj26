@@ -11,7 +11,7 @@ window.onload = function() {
     }
 
 
-    // 날씨 정보
+    // 일단 예시 날씨 
     var temperature = 22;
     var feelsLike = 23;
     var weather = '구름 조금';
@@ -20,7 +20,6 @@ window.onload = function() {
     var dust = '좋음 😊';
 
 
-    // HTML 요소 가져오기
     var temperatureText = document.getElementById('temperature');
     var feelsLikeText = document.getElementById('feels-like');
     var weatherText = document.getElementById('weather');
@@ -47,7 +46,7 @@ window.onload = function() {
     dustText.textContent = dust;
 
 
-    // 날씨 아이콘
+    // 날씨에 따라 아이콘 다르게
     if (weather == '맑음') {
         weatherIcon.textContent = '☀️';
     }
@@ -62,71 +61,53 @@ window.onload = function() {
     }
 
 
-    // 산책 상태 함수
+    // 온도 보고 산책하기 좋은지 판단하는 함수
     function checkWalk() {
+
         if (temperature <= 20) {
             statusTitle.textContent = '😎 산책 지수 100점!';
             statusText.innerHTML = '날씨가 정말 좋아요!<br>' + '기분 좋은 30~40분 산책을 추천합니다!';
             recommendTime.textContent = '오전 9시 ~ 오전 11시';
         }
-
         else if (temperature <= 23) {
             statusTitle.textContent = '🙂 산책 지수 90점!';
             statusText.innerHTML = '선선하고 무난한 날씨예요.<br>' + '그늘진 곳을 중심으로 산책해 주세요!';
             recommendTime.textContent = '오전 9시 ~ 오전 11시';
         }
-
         else if (temperature <= 27) {
             statusTitle.textContent = '⚠️ 산책 지수 70점!';
             statusText.innerHTML = '조금 따뜻한 날씨예요.<br>' + '물을 준비하고 15~20분 정도 산책해요!';
             recommendTime.textContent = '아침 또는 저녁';
         }
-
         else if (temperature <= 31) {
             statusTitle.textContent = '🔴 산책 지수 40점...';
             statusText.innerHTML = '날씨가 많이 더워요.<br>' + '5~10분 정도 짧게 다녀오는 것을 추천해요!';
             recommendTime.textContent = '이른 아침 또는 늦은 저녁';
-
         }
-
         else {
-
             statusTitle.textContent = '🚨 산책 지수 20점...';
-
-            statusText.innerHTML =
-                '오늘은 너무 더워요.<br>' +
-                '실내에서 놀이하는 것을 추천해요!';
-
-            recommendTime.textContent =
-                '실외 산책보다 실내 놀이';
-
+            statusText.innerHTML = '오늘은 너무 더워요.<br>' + '실내에서 놀이하는 것을 추천해요!';
+            recommendTime.textContent = '실외 산책보다 실내 놀이';
         }
 
-        // 비가 많이 오는 경우
+
+        // 비 많이 오면 위에서 정한거 다 무시하고 이걸로 덮어씀
         if (rain >= 70) {
-
             statusTitle.textContent = '🌧️ 비가 많이 와요!';
-
-            statusText.innerHTML =
-                '오늘은 비가 많이 와요.<br>' +
-                '실내에서 노즈워크나 놀이를 추천해요!';
-
+            statusText.innerHTML = '오늘은 비가 많이 와요.<br>' + '실내에서 노즈워크나 놀이를 추천해요!';
         }
 
-        // 미세먼지가 나쁜 경우
+
+        // 미세먼지 나쁘면 이것도 덮어씀
         if (dust == '나쁨 😷' || dust == '매우 나쁨 😷') {
-            statusText.innerHTML =
-                '미세먼지가 좋지 않아요.<br>' +
-                '산책 시간을 줄이고 실내 활동을 추천해요!';
-
+            statusText.innerHTML = '미세먼지가 좋지 않아요.<br>' + '산책 시간을 줄이고 실내 활동을 추천해요!';
         }
-
     }
 
-    // 함수 실행
     checkWalk();
 
-    // 산책하러 가기 버튼
+
+    // 산책하러 가기 버튼 누르면 기록 페이지로
     var walkButton = document.getElementById('walk-button');
 
     if (walkButton) {

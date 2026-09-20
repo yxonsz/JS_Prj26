@@ -2,6 +2,7 @@ var records = [];
 var selectedIndex = -1;
 var rating = 5;
 
+// 처음 켰을 때 보여줄 예시 기록들
 var sampleRecords = [
     {
         datetime: "2023-10-25T17:30",
@@ -51,6 +52,7 @@ window.onload = function() {
         deleteRecord();
     };
 
+    // 별점 클릭
     var stars = document.getElementById("star-picker").children;
 
     for (var i = 0; i < stars.length; i++) {
@@ -60,15 +62,16 @@ window.onload = function() {
         };
     }
 
-    document.getElementById("record-form").onsubmit = function(e) {
-        e.preventDefault();
+    document.getElementById("record-form").onsubmit = function() {
         saveRecord();
+        return false;
     };
 };
 
 function loadRecords() {
     var data = localStorage.getItem("walkRecords");
 
+    // 저장된게 없으면 예시 데이터로 시작
     if (data == null) {
         records = sampleRecords;
         saveRecords();
@@ -147,6 +150,7 @@ function formatDate(value) {
         hour = 12;
     }
 
+    // 한 자리 숫자면 앞에 0 붙이기
     if (month < 10) {
         month = "0" + month;
     }
@@ -198,6 +202,7 @@ function openForm() {
     rating = 5;
     showStars();
 
+    // 지금 시간 기본값으로 넣어주기
     var now = new Date();
     var year = now.getFullYear();
     var month = now.getMonth() + 1;
@@ -273,6 +278,7 @@ function saveRecord() {
 
     var index = document.getElementById("record-index").value;
 
+    // index가 -1이 아니면 수정, 아니면 새로 추가
     if (index >= 0) {
         records[index] = record;
     } else {
