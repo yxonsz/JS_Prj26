@@ -1,7 +1,6 @@
 // 로그인 및 회원가입 
 
 window.onload = function() {
-
     var loginView = document.getElementById('login-view');
     var signupView = document.getElementById('signup-view');
 
@@ -16,10 +15,10 @@ window.onload = function() {
 
     // 회원가입 화면
     if (goToSignup) {
-        goToSignup.onclick = function(e) {
-            if (e) e.preventDefault();
+        goToSignup.onclick = function() {
             loginView.classList.remove('active');
             signupView.classList.add('active');
+            return false;
         };
     }
 
@@ -29,6 +28,7 @@ window.onload = function() {
         goToLogin.onclick = function() {
             signupView.classList.remove('active');
             loginView.classList.add('active');
+            return false;
         };
     }
 
@@ -37,7 +37,6 @@ window.onload = function() {
     if (checkEmailBtn) {
         checkEmailBtn.onclick = function() {
             var email = document.getElementById('signup-email').value;
-
             if (email == '') {
                 alert('이메일을 입력해주세요.');
             }
@@ -50,9 +49,7 @@ window.onload = function() {
 
     // 회원가입
     if (signupForm) {
-        signupForm.onsubmit = function(e) {
-            if (e) e.preventDefault();
-
+        signupForm.onsubmit = function() {
             var email = document.getElementById('signup-email').value;
             var password = document.getElementById('signup-password').value;
             var passwordConfirm = document.getElementById('signup-password-confirm').value;
@@ -79,18 +76,17 @@ window.onload = function() {
                 signupView.classList.remove('active');
                 loginView.classList.add('active');
             }
+
+            return false;
         };
     }
 
 
     // 로그인
     if (loginForm) {
-        loginForm.onsubmit = function(e) {
-            if (e) e.preventDefault();
-
+        loginForm.onsubmit = function() {
             var email = document.getElementById('login-email').value;
             var password = document.getElementById('login-password').value;
-
 
             if (email == '' || password == '') {
                 alert('이메일과 비밀번호를 입력해주세요.');
@@ -100,6 +96,7 @@ window.onload = function() {
 
                 window.location.href = 'html/app.html';
             }
+            return false;
         };
     }
 
