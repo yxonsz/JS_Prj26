@@ -20,7 +20,7 @@ var sampleRecords = [
         place: "아파트 단지 산책로",
         memo: "바람이 조금 불어서 짧게 산책했어요.",
         rating: 3,
-        badge: "15분 짧은 산책"
+        badge: "무난한 산책"
     }
 ];
 
@@ -182,6 +182,28 @@ function getStars(number) {
     return result;
 }
 
+function getBadge(number) {
+    var badge = "";
+
+    if (number == 5) {
+        badge = "꼬리 폭풍 흔들기! 🐕";
+    }
+    else if (number == 4) {
+        badge = "신나는 하루였어요 🐕💨";
+    }
+    else if (number == 3) {
+        badge = "짧지만 소중한 산책 🌤️";
+    }
+    else if (number == 2) {
+        badge = "힘들었지만 함께라 좋았어요 💛";
+    }
+    else {
+        badge = "오늘은 컨디션이 별로였나봐요..";
+    }
+
+    return badge;
+}
+
 function showStars() {
     var stars = document.getElementById("star-picker").children;
 
@@ -273,7 +295,7 @@ function saveRecord() {
         place: place,
         memo: memo,
         rating: rating,
-        badge: "즐거운 산책"
+        badge: getBadge(rating)
     };
 
     var index = document.getElementById("record-index").value;
