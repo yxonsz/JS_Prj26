@@ -7,20 +7,16 @@ var sampleRecords = [
     {
         datetime: "2023-10-25T17:30",
         duration: 30,
-        title: "동네 공원 한 바퀴 🌳",
         place: "동네 멍멍공원",
         memo: "비 오기 전에 후딱 다녀왔어요.",
         rating: 5,
-        badge: "완벽해!"
     },
     {
         datetime: "2023-10-24T20:00",
         duration: 15,
-        title: "아파트 단지 산책 🏢",
         place: "아파트 단지 산책로",
         memo: "바람이 조금 불어서 짧게 산책했어요.",
         rating: 3,
-        badge: "무난한 산책"
     }
 ];
 
@@ -78,6 +74,13 @@ function loadRecords() {
     } else {
         records = JSON.parse(data);
     }
+
+    for (var i = 0; i < records.length; i++) {
+        if (!records[i].title) {
+            records[i].title = (records[i].place || "우리 동네") + " 산책";
+        }
+    }
+    saveRecords();
 }
 
 function saveRecords() {
@@ -282,16 +285,21 @@ function saveRecord() {
     var datetime = document.getElementById("input-datetime").value;
     var duration = document.getElementById("input-duration").value;
     var place = document.getElementById("input-location").value;
+    var title = document.getElementById("input-title").value.trim();
     var memo = document.getElementById("input-memo").value;
 
     if (place == "") {
         place = "우리 동네";
     }
 
+    if (title == "") {
+        title = place + " 산책";
+    }
+
     var record = {
         datetime: datetime,
         duration: duration,
-        title: place + " 산책",
+        title: title,
         place: place,
         memo: memo,
         rating: rating,
@@ -319,6 +327,7 @@ function editRecord() {
     document.getElementById("input-datetime").value = record.datetime;
     document.getElementById("input-duration").value = record.duration;
     document.getElementById("input-location").value = record.place;
+    document.getElementById("input-title").value = record.title;
     document.getElementById("input-memo").value = record.memo;
 
     rating = record.rating;

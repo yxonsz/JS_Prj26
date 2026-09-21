@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="../css/record.css">
 </head>
 <body>
+    <script src="../js/record.js"></script>
     <div class="app">
         <header>
             <h1>🐾 오늘 산책해?</h1>
@@ -90,6 +91,10 @@
                 <form id="record-form">
                     <input type="hidden" id="record-index" value="-1">
                     <div class="form-group">
+                        <label class="form-label" for="input-title">산책 제목</label>
+                        <input class="form-control" id="input-title" type="text" placeholder="예: 저녁 산책" maxlength="50">
+                    </div>
+                    <div class="form-group">
                         <label class="form-label" for="input-datetime">날짜와 시간</label>
                         <input class="form-control" id="input-datetime" type="datetime-local" required>
                     </div>
@@ -120,7 +125,5 @@
             </div>
         </div>
     </div>
-
-    <script src="../js/record.js"></script>
 </body>
 </html>

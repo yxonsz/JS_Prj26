@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="../css/profile.css">
 </head>
 <body>
+    <script src="../js/profile.js" defer></script>
     <div class="profile-app">
         <header class="profile-header">
             <h1><span class="paw-mark" aria-hidden="true">🐾</span> 오늘 산책해?</h1>
@@ -23,7 +24,10 @@
                         <span class="dog-face" aria-hidden="true">🐶</span>
                         <span class="glasses" aria-hidden="true"><i></i><i></i></span>
                     </div>
-                    <button class="photo-button" id="photo-button" type="button">사진 수정하기</button>
+                    <div class="photo-actions">
+                        <button class="photo-button" id="photo-button" type="button">사진 수정하기</button>
+                        <button class="reset-photo-button" id="reset-photo-button" type="button">기본 이미지로 변경</button>
+                    </div>
                     <input class="photo-input" id="photo-input" type="file" accept="image/*">
                 </div>
 
@@ -68,6 +72,5 @@
             <button class="nav-item active" type="button" onclick="location.href='profile.html'" aria-label="프로필">🐕<span>프로필</span></button>
         </nav>
     </div>
-    <script src="../js/profile.js"></script>
 </body>
 </html>
