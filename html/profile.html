@@ -7,37 +7,41 @@
     <link rel="stylesheet" href="../css/profile.css">
 </head>
 <body>
+    <script src="../js/profile.js" defer></script>
     <div class="profile-app">
-        <header class="profile-header">
-            <h1><span class="paw-mark" aria-hidden="true">🐾</span> 오늘 산책해?</h1>
-            <button class="notification-button" type="button" aria-label="알림">🔔</button>
-        </header>
+        <div class="profile-header">
+            <h1>🐾 오늘 산책해?</h1>
+            <button type="button">🔔</button>
+        </div>
 
-        <main class="profile-main">
-            <section class="profile-section" aria-labelledby="profile-heading">
-                <h2 id="profile-heading"><span aria-hidden="true">🐕</span> 반려견 프로필</h2>
+        <div class="profile-main">
+            <div class="profile-section">
+                <h2>🐕 반려견 프로필</h2>
 
                 <div class="avatar-area">
-                    <div class="dog-avatar" aria-label="반려견 프로필 사진">
+                    <div class="dog-avatar">
                         <img class="photo-preview" id="photo-preview" alt="반려견 프로필 사진 미리보기">
-                        <span class="dog-face" aria-hidden="true">🐶</span>
-                        <span class="glasses" aria-hidden="true"><i></i><i></i></span>
+                        <span class="dog-face">🐶</span>
+                        <span class="glasses"><i></i><i></i></span>
                     </div>
-                    <button class="photo-button" id="photo-button" type="button">사진 수정하기</button>
+                    <div class="photo-actions">
+                        <button class="photo-button" id="photo-button" type="button">사진 수정하기</button>
+                        <button class="reset-photo-button" id="reset-photo-button" type="button">기본 이미지로 변경</button>
+                    </div>
                     <input class="photo-input" id="photo-input" type="file" accept="image/*">
                 </div>
 
-                <section class="profile-card view-panel" id="profile-view" aria-label="프로필 정보">
-                    <dl class="profile-details">
-                        <div><dt>이름</dt><dd id="view-name">초코</dd></div>
-                        <div><dt>견종</dt><dd id="view-breed">푸들</dd></div>
-                        <div><dt>나이</dt><dd><span id="view-age">3</span>살</dd></div>
-                        <div><dt>몸무게</dt><dd><span id="view-weight">4.5</span>kg</dd></div>
-                    </dl>
-                    <button class="edit-button" id="edit-button" type="button">정보 수정하기 <span aria-hidden="true">✎</span></button>
-                </section>
+                <div class="profile-card view-panel" id="profile-view">
+                    <div class="profile-details">
+                        <div><span class="label">이름</span><span id="view-name">초코</span></div>
+                        <div><span class="label">견종</span><span id="view-breed">푸들</span></div>
+                        <div><span class="label">나이</span><span id="view-age">3</span>살</div>
+                        <div><span class="label">몸무게</span><span id="view-weight">4.5</span>kg</div>
+                    </div>
+                    <button class="edit-button" id="edit-button" type="button">정보 수정하기 ✎</button>
+                </div>
 
-                <form class="profile-card edit-panel" id="profile-form" hidden>
+                <form class="profile-card edit-panel" id="profile-form" style="display:none;">
                     <div class="field full-field">
                         <label for="name">이름</label>
                         <input id="name" name="name" type="text" value="초코" required>
@@ -56,18 +60,17 @@
                         <label for="weight">몸무게 (kg)</label>
                         <input id="weight" name="weight" type="number" min="0" step="0.1" value="4.5" required>
                     </div>
-                    <button class="save-button" type="submit">정보 저장하기 <span aria-hidden="true">✓</span></button>
+                    <button class="save-button" type="submit">정보 저장하기 ✓</button>
                 </form>
-            </section>
-        </main>
+            </div>
+        </div>
 
-        <nav class="bottom-nav" aria-label="주 메뉴">
-            <button class="nav-item" type="button" onclick="location.href='app.html'" aria-label="홈">🏠<span>홈</span></button>
-            <button class="nav-item" type="button" onclick="location.href='record.html'" aria-label="기록">📋<span>기록</span></button>
-            <button class="nav-item" type="button" onclick="location.href='badge.html'" aria-label="배지">🏅<span>배지</span></button>
-            <button class="nav-item active" type="button" onclick="location.href='profile.html'" aria-label="프로필">🐕<span>프로필</span></button>
-        </nav>
+        <div class="bottom-nav">
+            <button class="nav-item" onclick="location.href='app.html'">🏠<span>홈</span></button>
+            <button class="nav-item" onclick="location.href='record.html'">📋<span>기록</span></button>
+            <button class="nav-item" onclick="location.href='badge.html'">🏅<span>배지</span></button>
+            <button class="nav-item active" onclick="location.href='profile.html'">🐕<span>프로필</span></button>
+        </div>
     </div>
-    <script src="../js/profile.js"></script>
 </body>
 </html>

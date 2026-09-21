@@ -1,11 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>오늘 산책해? - 배지</title>
+    <link rel="stylesheet" href="../css/badge.css">
 </head>
 <body>
-    뱃지 화면입니다
+    <div class="badge-app">
+        <div class="badge-header">
+            <h1>🐾 오늘 산책해?</h1>
+            <button id="notification-button">🔔</button>
+        </div>
+
+        <div class="badge-main">
+            <div class="badge-section">
+                <h2>🏅 획득한 배지</h2>
+                <p class="badge-description">산책을 자주 할수록 멋진 배지가 열려요! ✨</p>
+
+                <div class="badge-grid" id="badge-grid">
+                    <div class="badge-card earned" data-badge="first-walk">
+                        <span class="badge-icon">👣</span>
+                        <span class="badge-name">첫 산책</span>
+                    </div>
+                    <div class="badge-card earned" data-badge="steady-walk">
+                        <span class="badge-icon">🔥</span>
+                        <span class="badge-name">일정 산책</span>
+                    </div>
+                    <div class="badge-card locked" data-badge="seven-days">
+                        <span class="badge-icon">📅</span>
+                        <span class="badge-name">7일 연속</span>
+                    </div>
+                    <div class="badge-card locked" data-badge="ten-hours">
+                        <span class="badge-icon">◷</span>
+                        <span class="badge-name">10시간 달성</span>
+                    </div>
+                    <div class="badge-card locked" data-badge="fifty-walks">
+                        <span class="badge-icon">♛</span>
+                        <span class="badge-name">50회 산책</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <button class="nav-item" onclick="location.href='app.html'">🏠<span>홈</span></button>
+            <button class="nav-item" onclick="location.href='record.html'">📋<span>기록</span></button>
+            <button class="nav-item active" onclick="location.href='badge.html'">🏅<span>배지</span></button>
+            <button class="nav-item" onclick="location.href='profile.html'">🐕<span>프로필</span></button>
+        </div>
+
+        <div class="badge-modal" id="badge-modal" style="display:none;">
+            <div class="modal-dialog">
+                <button class="modal-close" id="modal-close">×</button>
+                <span class="modal-icon" id="modal-icon">🏅</span>
+                <h2 id="modal-title">배지</h2>
+                <p id="modal-description"></p>
+            </div>
+        </div>
+    </div>
+    <script src="../js/badge.js"></script>
 </body>
 </html>

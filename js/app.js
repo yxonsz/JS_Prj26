@@ -117,4 +117,14 @@ window.onload = function() {
         };
     }
 
+    async function fetchData() {
+    const { data, error } = await supabase.from('테이블이름').select('*');
+  
+        if (error) {
+            console.error('에러 발생:', error);
+        } else {
+            console.log('데이터 불러오기 성공:', data);
+        }
+    }
+    fetchData();
 };

@@ -3,6 +3,7 @@ var editPanel = document.getElementById('profile-form');
 var editButton = document.getElementById('edit-button');
 var dogAvatar = document.querySelector('.dog-avatar');
 var photoButton = document.getElementById('photo-button');
+var resetPhotoButton = document.getElementById('reset-photo-button');
 var photoInput = document.getElementById('photo-input');
 var photoPreview = document.getElementById('photo-preview');
 
@@ -41,6 +42,7 @@ if (savedPhoto != null) {
 }
 
 photoButton.onclick = function() {
+    photoInput.value = '';
     photoInput.click();
 };
 
@@ -66,6 +68,13 @@ photoInput.onchange = function() {
     };
 
     reader.readAsDataURL(file);
+};
+
+resetPhotoButton.onclick = function() {
+    photoInput.value = '';
+    photoPreview.removeAttribute('src');
+    dogAvatar.classList.remove('has-photo');
+    localStorage.removeItem('dogPhoto');
 };
 
 editButton.onclick = function() {

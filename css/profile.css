@@ -25,7 +25,8 @@ button { cursor: pointer; }
     max-width: 430px;
     min-height: 100vh;
     margin: 0 auto;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: visible;
     background: var(--profile-bg);
     box-shadow: 0 0 30px rgba(0, 0, 0, .1);
 }
@@ -73,8 +74,8 @@ button { cursor: pointer; }
 .glasses { position: absolute; top: 31px; display: flex; gap: 4px; }
 .glasses i { width: 22px; height: 20px; display: block; border: 3px solid #222; border-radius: 7px; background: rgba(255,255,255,.15); }
 .glasses::after { content: ''; position: absolute; top: 7px; left: 20px; width: 8px; border-top: 3px solid #222; }
-.photo-button {
-    margin-top: 10px;
+.photo-actions { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.photo-button, .reset-photo-button {
     padding: 5px 9px;
     border: 1px solid #ead9c7;
     border-radius: 14px;
@@ -83,6 +84,7 @@ button { cursor: pointer; }
     font-size: 11px;
     font-weight: bold;
 }
+.reset-photo-button { color: #9b8068; background: #fbf5ee; }
 .photo-input { display: none; }
 
 .profile-card {
