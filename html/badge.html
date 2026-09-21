@@ -8,52 +8,52 @@
 </head>
 <body>
     <div class="badge-app">
-        <header class="badge-header">
-            <h1><span class="paw-mark" aria-hidden="true">🐾</span> 오늘 산책해?</h1>
-            <button class="notification-button" id="notification-button" type="button" aria-label="알림">🔔</button>
-        </header>
+        <div class="badge-header">
+            <h1>🐾 오늘 산책해?</h1>
+            <button id="notification-button">🔔</button>
+        </div>
 
-        <main class="badge-main">
-            <section class="badge-section" aria-labelledby="badge-heading">
-                <h2 id="badge-heading"><span aria-hidden="true">🏅</span> 획득한 배지</h2>
-                <p class="badge-description">산책을 자주 할수록 멋진 배지가 열려요! <span aria-hidden="true">✨</span></p>
+        <div class="badge-main">
+            <div class="badge-section">
+                <h2>🏅 획득한 배지</h2>
+                <p class="badge-description">산책을 자주 할수록 멋진 배지가 열려요! ✨</p>
 
                 <div class="badge-grid" id="badge-grid">
-                    <button class="badge-card earned" type="button" data-badge="first-walk">
-                        <span class="badge-icon footprint-icon" aria-hidden="true">👣</span>
+                    <div class="badge-card earned" data-badge="first-walk">
+                        <span class="badge-icon">👣</span>
                         <span class="badge-name">첫 산책</span>
-                    </button>
-                    <button class="badge-card earned" type="button" data-badge="steady-walk">
-                        <span class="badge-icon flame-icon" aria-hidden="true">🔥</span>
+                    </div>
+                    <div class="badge-card earned" data-badge="steady-walk">
+                        <span class="badge-icon">🔥</span>
                         <span class="badge-name">일정 산책</span>
-                    </button>
-                    <button class="badge-card locked" type="button" data-badge="seven-days" aria-label="7일 연속 잠긴 배지">
-                        <span class="badge-icon" aria-hidden="true">📅</span>
+                    </div>
+                    <div class="badge-card locked" data-badge="seven-days">
+                        <span class="badge-icon">📅</span>
                         <span class="badge-name">7일 연속</span>
-                    </button>
-                    <button class="badge-card locked" type="button" data-badge="ten-hours" aria-label="10시간 달성 잠긴 배지">
-                        <span class="badge-icon" aria-hidden="true">◷</span>
+                    </div>
+                    <div class="badge-card locked" data-badge="ten-hours">
+                        <span class="badge-icon">◷</span>
                         <span class="badge-name">10시간 달성</span>
-                    </button>
-                    <button class="badge-card locked" type="button" data-badge="fifty-walks" aria-label="50회 산책 잠긴 배지">
-                        <span class="badge-icon" aria-hidden="true">♛</span>
+                    </div>
+                    <div class="badge-card locked" data-badge="fifty-walks">
+                        <span class="badge-icon">♛</span>
                         <span class="badge-name">50회 산책</span>
-                    </button>
+                    </div>
                 </div>
-            </section>
-        </main>
+            </div>
+        </div>
 
-        <nav class="bottom-nav" aria-label="주 메뉴">
-            <button class="nav-item" type="button" onclick="location.href='app.html'" aria-label="홈">🏠<span>홈</span></button>
-            <button class="nav-item" type="button" onclick="location.href='record.html'" aria-label="기록">📋<span>기록</span></button>
-            <button class="nav-item active" type="button" onclick="location.href='badge.html'" aria-label="배지">🏅<span>배지</span></button>
-            <button class="nav-item" type="button" onclick="location.href='profile.html'" aria-label="프로필">🐕<span>프로필</span></button>
-        </nav>
+        <div class="bottom-nav">
+            <button class="nav-item" onclick="location.href='app.html'">🏠<span>홈</span></button>
+            <button class="nav-item" onclick="location.href='record.html'">📋<span>기록</span></button>
+            <button class="nav-item active" onclick="location.href='badge.html'">🏅<span>배지</span></button>
+            <button class="nav-item" onclick="location.href='profile.html'">🐕<span>프로필</span></button>
+        </div>
 
-        <div class="badge-modal" id="badge-modal" hidden>
-            <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-                <button class="modal-close" id="modal-close" type="button" aria-label="닫기">×</button>
-                <span class="modal-icon" id="modal-icon" aria-hidden="true">🏅</span>
+        <div class="badge-modal" id="badge-modal" style="display:none;">
+            <div class="modal-dialog">
+                <button class="modal-close" id="modal-close">×</button>
+                <span class="modal-icon" id="modal-icon">🏅</span>
                 <h2 id="modal-title">배지</h2>
                 <p id="modal-description"></p>
             </div>
