@@ -36,7 +36,3 @@ modal.onclick = function(event) {
         closeBadgeModal();
     }
 };
-
-document.getElementById('notification-button').onclick = function() {
-    alert('새로운 알림이 없어요.');
-};

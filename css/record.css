@@ -191,6 +191,7 @@ main {
     transform: translateX(-50%);
     border-top: 2px solid #eee4d8;
     background: #fffdf9;
+    padding-bottom: env(safe-area-inset-bottom);
 }
 
 .nav-item {
@@ -429,8 +430,3 @@ textarea.form-control {
     margin-top: 2px;
 }
 
-@media (min-width: 431px) {
-    .bottom-nav {
-        position: absolute;
-    }
-}

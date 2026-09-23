@@ -124,7 +124,7 @@ function showRecords() {
             "<span class='card-info'>🕐 " +
             record.duration + "분 산책함</span>" +
             "<span class='badge-tag'>" +
-            record.badge +
+            (record.badge || getBadge(record.rating)) +
             "</span>" +
             "</div>" +
             "</div>";
