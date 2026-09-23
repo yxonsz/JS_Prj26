@@ -1,4 +1,5 @@
-// 메인 화면
+// 메인 화면js
+//반려견 이름 표시 + "산책하러 가기" 버튼 클릭 처리만 담당
 
 window.onload = function() {
 
@@ -127,4 +128,28 @@ window.onload = function() {
         }
     }
     fetchData();
+};// 메인 화면
+
+window.onload = function() {
+
+    // 반려견 이름 가져오기
+    var dogName = document.getElementById('dog-name');
+    var savedName = localStorage.getItem('dogName');
+
+    if (savedName != null) {
+        dogName.textContent = savedName;
+    }
+
+
+    // 산책하러 가기 버튼 누르면 기록 페이지로
+    var walkButton = document.getElementById('walk-button');
+
+    if (walkButton) {
+        walkButton.onclick = function() {
+            alert('산책 기록을 시작해볼까요?');
+            window.location.href = 'record.html';
+        };
+    }
+
+    // 날씨 표시 및 산책 지수 계산은 weather.js에서 API 응답을 받아 처리합니다.
 };
