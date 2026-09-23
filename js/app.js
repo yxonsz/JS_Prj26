@@ -1,4 +1,5 @@
-// 메인 화면
+// 메인 화면js
+//반려견 이름 표시 + "산책하러 가기" 버튼 클릭 처리만 담당
 
 window.onload = function() {
 
@@ -64,22 +65,22 @@ window.onload = function() {
     // 온도 보고 산책하기 좋은지 판단하는 함수
     function checkWalk() {
 
-        if (temperature <= 20) {
+        if (temperature <= 15 && temperature >= 20) {
             statusTitle.textContent = '😎 산책 지수 100점!';
             statusText.innerHTML = '날씨가 정말 좋아요!<br>' + '기분 좋은 30~40분 산책을 추천합니다!';
             recommendTime.textContent = '오전 9시 ~ 오전 11시';
         }
-        else if (temperature <= 23) {
+        else if (temperature < 20 && temperature <= 25) {
             statusTitle.textContent = '🙂 산책 지수 90점!';
             statusText.innerHTML = '선선하고 무난한 날씨예요.<br>' + '그늘진 곳을 중심으로 산책해 주세요!';
             recommendTime.textContent = '오전 9시 ~ 오전 11시';
         }
-        else if (temperature <= 27) {
+        else if (temperature < 25 && temperature <= 29) {
             statusTitle.textContent = '⚠️ 산책 지수 70점!';
             statusText.innerHTML = '조금 따뜻한 날씨예요.<br>' + '물을 준비하고 15~20분 정도 산책해요!';
             recommendTime.textContent = '아침 또는 저녁';
         }
-        else if (temperature <= 31) {
+        else if (temperature < 30 && temperature <= 34) {
             statusTitle.textContent = '🔴 산책 지수 40점...';
             statusText.innerHTML = '날씨가 많이 더워요.<br>' + '5~10분 정도 짧게 다녀오는 것을 추천해요!';
             recommendTime.textContent = '이른 아침 또는 늦은 저녁';
@@ -127,4 +128,28 @@ window.onload = function() {
         }
     }
     fetchData();
+};// 메인 화면
+
+window.onload = function() {
+
+    // 반려견 이름 가져오기
+    var dogName = document.getElementById('dog-name');
+    var savedName = localStorage.getItem('dogName');
+
+    if (savedName != null) {
+        dogName.textContent = savedName;
+    }
+
+
+    // 산책하러 가기 버튼 누르면 기록 페이지로
+    var walkButton = document.getElementById('walk-button');
+
+    if (walkButton) {
+        walkButton.onclick = function() {
+            alert('산책 기록을 시작해볼까요?');
+            window.location.href = 'record.html';
+        };
+    }
+
+    // 날씨 표시 및 산책 지수 계산은 weather.js에서 API 응답을 받아 처리합니다.
 };

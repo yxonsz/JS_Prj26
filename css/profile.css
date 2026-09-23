@@ -24,6 +24,7 @@ button { cursor: pointer; }
     width: 100%;
     max-width: 430px;
     min-height: 100vh;
+    min-height: 100dvh;
     margin: 0 auto;
     overflow-x: hidden;
     overflow-y: visible;
