@@ -24,6 +24,7 @@ button { cursor: pointer; }
     width: 100%;
     max-width: 430px;
     min-height: 100vh;
+    min-height: 100dvh;
     margin: 0 auto;
     overflow-x: hidden;
     overflow-y: visible;
@@ -100,6 +101,7 @@ button { cursor: pointer; }
 .profile-details div:last-child { margin-bottom: 0; border-bottom: 0; }
 .profile-details dt, .profile-details dd { margin: 0; font-size: 13px; font-weight: bold; }
 .profile-details dd { color: #3d2b20; }
+.profile-details .detail-value { color: #3d2b20; white-space: nowrap; }
 .edit-button, .save-button { width: 100%; height: 49px; border: 0; border-radius: 13px; font-weight: bold; }
 .edit-button { margin-top: 6px; background: #f5eadf; color: var(--profile-brown); }
 .edit-button span { margin-left: 4px; font-size: 18px; }
@@ -113,9 +115,7 @@ button { cursor: pointer; }
 .save-button { margin-top: 0; background: var(--profile-brown); color: #fff; box-shadow: 0 3px 5px rgba(70, 43, 24, .2); }
 .save-button span { margin-left: 4px; font-size: 18px; }
 
-.bottom-nav { position: fixed; bottom: 0; left: 50%; z-index: 100; width: min(100%, 430px); height: 64px; transform: translateX(-50%); display: flex; align-items: center; justify-content: space-around; border-top: 2px solid var(--profile-line); background: rgba(255,253,249,.98); }
+.bottom-nav { position: fixed; bottom: 0; left: 50%; z-index: 100; width: min(100%, 430px); height: 64px; padding-bottom: env(safe-area-inset-bottom); transform: translateX(-50%); display: flex; align-items: center; justify-content: space-around; border-top: 2px solid var(--profile-line); background: rgba(255,253,249,.98); }
 .nav-item { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: transparent; color: #c4a98b; font-size: 18px; line-height: normal; }
 .nav-item span { font-size: 10px; }
 .nav-item.active { color: #94683a; }
-
-@media (min-width: 431px) { .profile-app { min-height: 760px; } }

@@ -34,13 +34,13 @@
                     <div class="profile-details">
                         <div><span class="label">이름</span><span id="view-name">초코</span></div>
                         <div><span class="label">견종</span><span id="view-breed">푸들</span></div>
-                        <div><span class="label">나이</span><span id="view-age">3</span>살</div>
-                        <div><span class="label">몸무게</span><span id="view-weight">4.5</span>kg</div>
+                        <div><span class="label">나이</span><span class="detail-value"><span id="view-age">3</span>살</span></div>
+                        <div><span class="label">몸무게</span><span class="detail-value"><span id="view-weight">4.5</span>kg</span></div>
                     </div>
                     <button class="edit-button" id="edit-button" type="button">정보 수정하기 ✎</button>
                 </div>
 
-                <form class="profile-card edit-panel" id="profile-form" style="display:none;">
+                <form class="profile-card edit-panel" id="profile-form" hidden>
                     <div class="field full-field">
                         <label for="name">이름</label>
                         <input id="name" name="name" type="text" value="초코" required>
