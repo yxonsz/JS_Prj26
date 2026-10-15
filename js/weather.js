@@ -57,7 +57,7 @@ async function loadWeather(lat, lon) {
         const dust = dustLevelMap[aqi] || "정보없음";
         document.getElementById("dust").textContent = dust;
 
-        // 3) 실제 값으로 산책 지수 계산 (기존 app.js의 checkWalk 로직 이관)
+        // 3) 실제 값으로 산책 지수 계산
         updateWalkStatus(temperature, rain, dust);
 
     } catch (err) {
@@ -112,7 +112,7 @@ function updateWalkStatus(temperature, rain, dust) {
 }
 
 function initWeather() {
-    const fallback = { lat: 37.5665, lon: 126.9780 }; // 서울시청 좌표 (위치 못 받을 때 대체값)
+    const fallback = { lat: 37.5665, lon: 126.9780 }; // 위치 못 받을 때 대체값
 
     if (!navigator.geolocation) {
         loadWeather(fallback.lat, fallback.lon);
