@@ -346,11 +346,7 @@ function updateWalkStatus(temperature, feelsLike, rain, dust) {
 }
 
 function initWeather() {
-<<<<<<< HEAD
     const fallback = { lat: 37.5665, lon: 126.9780 }; // 위치 못 받을 때 대체값
-=======
-    const fallback = { lat: 37.4784, lon: 126.9516 }; // 관악구청 좌표
->>>>>>> 546f7450ad36c1cc992affece02d5c99bdfad6d9
 
     if (!navigator.geolocation) {
         loadWeather(fallback.lat, fallback.lon);
