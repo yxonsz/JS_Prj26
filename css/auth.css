@@ -1,4 +1,4 @@
-/* 로그인 및 회원가입 *?
+/* 로그인 및 회원가입 */
 
 /* 화면 뷰 전환 카드 */
 .auth-card {
@@ -185,4 +185,104 @@
 
 .input-group label {
   color: var(--primary-color);
+}
+
+
+/* ===== 회원가입 화면: 원래 크기 유지 + 어떤 화면 높이에서도 한 화면에 맞춤 =====
+
+   - 글자 크기는 전부 원래 그대로 (제목 22 / 설명 14 / 라벨 14 / 입력 15 / 버튼 16)
+   - 세로 여백·입력칸 높이만 화면 높이에 맞춰 "연속적으로" 줄어듭니다.
+   - --over : 0px(가장 작은 화면) ~ 230px(여유 있는 화면). 모든 값이 이 하나로 같이 움직여요.
+   - 화면 높이 856px 이상  → 원래 디자인과 동일
+   - 화면 높이 626px 이하  → 최소값 (이보다 더 작으면 카드 안에서 스크롤)
+   - 값 = 최소값 + var(--over) × 계수   (계수 = (원래값 − 최소값) ÷ 230)                  */
+
+#signup-view {
+  --over: clamp(0px, calc(100vh - 626px), 230px);
+
+  height: 100vh;
+  height: 100dvh;
+  padding-top: calc(14px + var(--over) * 0.07826);      /* 원래 32 → 최소 14 */
+  padding-bottom: calc(12px + var(--over) * 0.08696);   /* 원래 32 → 최소 12 */
+  justify-content: flex-start;
+  overflow-y: auto;
+}
+
+@supports (height: 100dvh) {
+  #signup-view {
+    --over: clamp(0px, calc(100dvh - 626px), 230px);
+  }
+}
+
+/* ---- 뒤로가기(<) + 반가워요 ---- */
+.welcome-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+}
+
+#signup-view .btn-back {
+  position: static;                 /* 기존 absolute 해제 */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  margin-left: -8px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+#signup-view .btn-back svg {
+  width: 24px;
+  height: 24px;
+}
+
+#signup-view .btn-back:hover {
+  background-color: var(--secondary-color);
+}
+
+#signup-view .welcome-head h3 {
+  line-height: 32px;                /* 글자 22px 그대로, 줄 높이만 고정 */
+}
+
+#signup-view .welcome-text {
+  margin-bottom: calc(12px + var(--over) * 0.05217);    /* 원래 24 → 최소 12 */
+}
+
+#signup-view .welcome-text p {
+  margin-top: calc(2px + var(--over) * 0.0087);         /* 원래 4 → 최소 2 */
+  line-height: 20px;
+}
+
+/* ---- 입력 폼 ---- */
+#signup-view .auth-form {
+  gap: calc(8px + var(--over) * 0.04348);               /* 원래 18 → 최소 8 */
+}
+
+#signup-view .input-group {
+  gap: calc(4px + var(--over) * 0.0087);                /* 원래 6 → 최소 4 */
+}
+
+#signup-view .input-group label {
+  line-height: 20px;
+}
+
+#signup-view .input-group input {
+  height: calc(42px + var(--over) * 0.05652);           /* 원래 55 → 최소 42 */
+  padding: 0 16px;                                      /* 좌우는 원래 그대로 */
+}
+
+#signup-view .btn-primary {
+  height: calc(44px + var(--over) * 0.04348);           /* 원래 54 → 최소 44 */
+  margin-top: calc(6px + var(--over) * 0.01739);        /* 원래 10 → 최소 6 */
+  padding: 0 16px;
+}
+
+/* ---- 하단 "이미 계정이 있으신가요?" ---- */
+#signup-view .auth-links {
+  margin-top: calc(14px + var(--over) * 0.06087);       /* 원래 28 → 최소 14 */
+  line-height: 20px;
 }
