@@ -203,7 +203,30 @@ main {
 
 /* 추천 시간 */
 .recommend {
-    display: none;
+    margin-top: 12px;
+    padding: 14px 16px;
+
+    text-align: center;
+
+    border: 1px solid #ead8c4;
+    border-radius: 16px;
+
+    background-color: #fffaf3;
+}
+
+.recommend h3 {
+    margin: 0 0 8px;
+
+    color: #8b6b4a;
+    font-size: 13px;
+}
+
+.recommend p {
+    margin: 0;
+
+    color: #654321;
+    font-size: 16px;
+    font-weight: bold;
 }
 
 
