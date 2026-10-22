@@ -51,12 +51,16 @@
 
 /* 회원가입 상단 헤더 및 뒤로가기 */
 .header-nav {
+  position: relative;
   display: flex;
   align-items: center;
+  justify-content: center;
   margin-bottom: 20px;
 }
 
 .btn-back {
+  position: absolute;
+  left: 0;
   background: none;
   border: none;
   font-size: 28px;

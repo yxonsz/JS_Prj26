@@ -204,6 +204,11 @@ main {
     text-decoration: none;
 }
 
+.nav-item img.nav-icon {
+    width: 30px;
+    height: 30px;
+}
+
 .nav-item span:last-child {
     font-size: 10px;
 }
@@ -429,4 +434,3 @@ textarea.form-control {
     width: 100%;
     margin-top: 2px;
 }
-
