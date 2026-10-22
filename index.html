@@ -34,8 +34,6 @@
       </form>
 
       <div class="auth-links">
-        <a href="#" id="btn-find-pw">비밀번호 찾기</a>
-        <span class="divider">|</span>
         <a href="#" id="go-to-signup">회원가입</a>
       </div>
     </section>
@@ -80,6 +78,19 @@
           <label for="dog-name">반려견 이름</label>
           <input type="text" id="dog-name" placeholder="예: 초코, 보리" required>
         </div>
+
+        <!-- 반려견 견종 -->
+        <div class="input-group">
+          <label for="dog-type"> 반려견 종류 </label>
+          <input type="text" id="dog-type" placeholder="예: 말티즈, 골든 리트리버" required>
+        </div>
+
+        <!-- 반려견 나이 -->
+        <div class="input-group">
+          <label for="dog-age">반려견 나이 (살)</label>
+          <input type="number" id="dog-age" min="0" max="30" placeholder="예: 4" required>
+        </div>
+
         <button type="submit" class="btn-primary">가입 완료하기 🐾</button>
       </form>
       <div class="auth-links">

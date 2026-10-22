@@ -9,6 +9,7 @@ window.onload = function() {
 
     var goToSignup = document.getElementById('go-to-signup');
     var goToLogin = document.getElementById('go-to-login');
+    var goToLogin2 = document.getElementById('go-to-login-2');
 
     var checkEmailBtn = document.getElementById('btn-check-email');
 
@@ -26,6 +27,14 @@ window.onload = function() {
     // 로그인 화면
     if (goToLogin) {
         goToLogin.onclick = function() {
+            signupView.classList.remove('active');
+            loginView.classList.add('active');
+            return false;
+        };
+    }
+
+    if (goToLogin2) {
+        goToLogin2.onclick = function() {
             signupView.classList.remove('active');
             loginView.classList.add('active');
             return false;
@@ -54,6 +63,8 @@ window.onload = function() {
             var password = document.getElementById('signup-password').value;
             var passwordConfirm = document.getElementById('signup-password-confirm').value;
             var dogName = document.getElementById('dog-name').value;
+            var dogBreed = document.getElementById('dog-type').value;
+            var dogAge = document.getElementById('dog-age').value;
 
 
             if (email == '') {
@@ -68,8 +79,16 @@ window.onload = function() {
             else if (dogName == '') {
                 alert('반려견 이름을 입력해주세요.');
             }
+            else if (dogBreed == '') {
+                alert('반려견 종류를 입력해주세요.');
+            }
+            else if (dogAge == '') {
+                alert('반려견 나이를 입력해주세요.');
+            }
             else {
                 localStorage.setItem('dogName', dogName);
+                localStorage.setItem('dogBreed', dogBreed);
+                localStorage.setItem('dogAge', dogAge);
 
                 alert('회원가입이 완료되었습니다.');
 

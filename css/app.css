@@ -273,3 +273,8 @@ nav {
 .menu.active {
     color: #94683a;
 }
+
+.menu img.nav-icon {
+    width: 30px;
+    height:30px;
+}
