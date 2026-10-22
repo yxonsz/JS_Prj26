@@ -1,4 +1,5 @@
 // 로그인 및 회원가입 
+import { supabase } from './supabase.js';
 
 window.onload = function() {
     var loginView = document.getElementById('login-view');
@@ -49,7 +50,8 @@ window.onload = function() {
 
     // 회원가입
     if (signupForm) {
-        signupForm.onsubmit = function() {
+        signupForm.onsubmit = async function(event) {
+            event.preventDefault();
             var email = document.getElementById('signup-email').value;
             var password = document.getElementById('signup-password').value;
             var passwordConfirm = document.getElementById('signup-password-confirm').value;
@@ -69,6 +71,18 @@ window.onload = function() {
                 alert('반려견 이름을 입력해주세요.');
             }
             else {
+                // Supabase에 회원가입 (반려견 이름은 사용자 정보에 함께 저장)
+                var signupResult = await supabase.auth.signUp({
+                    email: email,
+                    password: password,
+                    options: { data: { dog_name: dogName } }
+                });
+
+                if (signupResult.error) {
+                    alert('회원가입 실패: ' + signupResult.error.message);
+                    return false;
+                }
+
                 localStorage.setItem('dogName', dogName);
 
                 alert('회원가입이 완료되었습니다.');
@@ -84,7 +98,8 @@ window.onload = function() {
 
     // 로그인
     if (loginForm) {
-        loginForm.onsubmit = function() {
+        loginForm.onsubmit = async function(event) {
+            event.preventDefault();
             var email = document.getElementById('login-email').value;
             var password = document.getElementById('login-password').value;
 
@@ -92,6 +107,17 @@ window.onload = function() {
                 alert('이메일과 비밀번호를 입력해주세요.');
             }
             else {
+                // Supabase 로그인
+                var loginResult = await supabase.auth.signInWithPassword({
+                    email: email,
+                    password: password
+                });
+
+                if (loginResult.error) {
+                    alert('로그인 실패: ' + loginResult.error.message);
+                    return false;
+                }
+
                 alert('로그인 성공!');
 
                 window.location.href = 'html/app.html';

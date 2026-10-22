@@ -1,5 +1,9 @@
 // 메인 화면 js
-// 반려견 이름 표시 + "산책하러 가기" 버튼 클릭 처리
+// : 반려견 이름 표시 + "산책하러 가기" 버튼 클릭 처리
+
+import { supabase } from './supabase.js';
+
+
 
 window.onload = function() {
 
