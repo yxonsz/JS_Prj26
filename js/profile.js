@@ -1,5 +1,5 @@
 import { supabase } from './supabase.js';
-import { getLoginUser, getDogId, getDogSize } from './db.js';
+import { getLoginUser, getDogId, getDogSize, getMyDog } from './db.js';
 
 var viewPanel = document.getElementById('profile-view');
 var editPanel = document.getElementById('profile-form');
@@ -10,39 +10,73 @@ var resetPhotoButton = document.getElementById('reset-photo-button');
 var photoInput = document.getElementById('photo-input');
 var photoPreview = document.getElementById('photo-preview');
 
+// 화면(보기 + 수정 입력칸)에 반려견 정보 채우기
+function showDog(name, breed, age, weight) {
+    document.getElementById('view-name').textContent = name;
+    document.getElementById('view-breed').textContent = breed;
+    document.getElementById('view-age').textContent = age;
+    document.getElementById('view-weight').textContent = weight;
+
+    document.getElementById('name').value = name;
+    document.getElementById('breed').value = breed;
+    document.getElementById('age').value = age;
+    document.getElementById('weight').value = weight;
+}
+
+// 사진 보여주기 (주소가 없으면 기본 이미지)
+function showPhoto(url) {
+    if (url) {
+        photoPreview.src = url;
+        dogAvatar.classList.add('has-photo');
+    } else {
+        photoPreview.removeAttribute('src');
+        dogAvatar.classList.remove('has-photo');
+    }
+}
+
+// 1) 브라우저에 저장해 둔 값이 있으면 먼저 보여줍니다. 없으면 기본값이 잠깐 보이지 않게 비워 둡니다.
 var savedName = localStorage.getItem('dogName');
 var savedBreed = localStorage.getItem('dogBreed');
 var savedAge = localStorage.getItem('dogAge');
 var savedWeight = localStorage.getItem('dogWeight');
 var savedPhoto = localStorage.getItem('dogPhoto');
 
-if (savedName == null) {
-    savedName = '초코';
-}
-if (savedBreed == null) {
-    savedBreed = '푸들';
-}
-if (savedAge == null) {
-    savedAge = '3';
-}
-if (savedWeight == null) {
-    savedWeight = '4.5';
+if (savedName != null) {
+    showDog(savedName, savedBreed || '', savedAge || '', savedWeight || '4.5');
+} else {
+    showDog('', '', '', '');
 }
 
-document.getElementById('view-name').textContent = savedName;
-document.getElementById('view-breed').textContent = savedBreed;
-document.getElementById('view-age').textContent = savedAge;
-document.getElementById('view-weight').textContent = savedWeight;
+showPhoto(savedPhoto);
 
-document.getElementById('name').value = savedName;
-document.getElementById('breed').value = savedBreed;
-document.getElementById('age').value = savedAge;
-document.getElementById('weight').value = savedWeight;
+// 2) 로그인한 사용자의 반려견 정보를 DB에서 불러와 덮어씁니다.
+async function loadDogFromDB() {
+    var dog = await getMyDog();
 
-if (savedPhoto != null) {
-    photoPreview.src = savedPhoto;
-    dogAvatar.classList.add('has-photo');
+    if (!dog) {
+        // 로그인하지 않았거나 불러오지 못했을 때만 기본값 표시
+        if (savedName == null) {
+            showDog('초코', '푸들', '3', '4.5');
+        }
+        return;
+    }
+
+    showDog(dog.name, dog.breed, dog.age, dog.weight);
+    showPhoto(dog.photo_url);
+
+    localStorage.setItem('dogName', dog.name);
+    localStorage.setItem('dogBreed', dog.breed);
+    localStorage.setItem('dogAge', dog.age);
+    localStorage.setItem('dogWeight', dog.weight);
+
+    if (dog.photo_url) {
+        localStorage.setItem('dogPhoto', dog.photo_url);
+    } else {
+        localStorage.removeItem('dogPhoto');
+    }
 }
+
+loadDogFromDB();
 
 photoButton.onclick = function() {
     photoInput.value = '';

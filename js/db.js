@@ -42,6 +42,34 @@ export function getDogId(user) {
     return pendingDogId;
 }
 
+// 로그인한 사용자의 반려견 정보(dogs 한 줄)를 돌려줍니다. 로그인 안 했거나 실패하면 null
+export async function getMyDog() {
+    var user = await getLoginUser();
+
+    if (!user) {
+        return null;
+    }
+
+    var dogId = await getDogId(user);
+
+    if (!dogId) {
+        return null;
+    }
+
+    var result = await supabase
+        .from('dogs')
+        .select('*')
+        .eq('id', dogId)
+        .single();
+
+    if (result.error) {
+        console.error('반려견 정보 불러오기 실패:', result.error);
+        return null;
+    }
+
+    return result.data;
+}
+
 async function findOrCreateDog(user) {
     try {
         var found = await supabase
@@ -60,11 +88,12 @@ async function findOrCreateDog(user) {
             return found.data[0].id;
         }
 
-        // 프로필 화면의 기본값(초코 / 푸들 / 3살 / 4.5kg)과 같은 값으로 등록합니다.
-        var metaName = user.user_metadata ? user.user_metadata.dog_name : null;
-        var name = localStorage.getItem('dogName') || metaName || '초코';
-        var breed = localStorage.getItem('dogBreed') || '푸들';
-        var ageText = localStorage.getItem('dogAge');
+        // 회원가입 정보가 없으면 프로필 화면의 기본값(초코 / 푸들 / 3살 / 4.5kg)으로 등록합니다.
+        // 회원가입 때 입력한 정보(user_metadata)를 가장 먼저 사용합니다.
+        var meta = user.user_metadata || {};
+        var name = meta.dog_name || localStorage.getItem('dogName') || '초코';
+        var breed = meta.dog_breed || localStorage.getItem('dogBreed') || '푸들';
+        var ageText = meta.dog_age != null ? meta.dog_age : localStorage.getItem('dogAge');
         var weightText = localStorage.getItem('dogWeight');
         var age = ageText == null ? 3 : Number(ageText);
         var weight = weightText == null ? 4.5 : Number(weightText);
