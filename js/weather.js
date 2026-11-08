@@ -225,7 +225,7 @@ async function loadWeather(lat, lon) {
 
 function getDogSensitivity() {
     const age = Number(localStorage.getItem("dogAge")) || 3;
-    const weight = Number(localStorage.getItem("dogWeight")) || 4.5;
+    const weight = Number(localStorage.getItem("dogWeight")) || 0;   // 입력하지 않았으면 0 (몸무게 보정 없음)
     const breed = (localStorage.getItem("dogBreed") || "").toLowerCase();
     const breedGuide = getBreedWalkGuide(breed);
 
@@ -247,7 +247,7 @@ function getDogSensitivity() {
     }
 
     // 입력된 실제 체중도 함께 봅니다.
-    if (weight <= 5) {
+    if (weight > 0 && weight <= 5) {
         coldSensitivity += 2;
         heatSensitivity += 1;
     } else if (weight >= 25) {
@@ -346,7 +346,7 @@ function updateWalkStatus(temperature, feelsLike, rain, dust) {
 }
 
 function initWeather() {
-    const fallback = { lat: 37.4784, lon: 126.9516 }; // 관악구청 좌표
+    const fallback = { lat: 37.5665, lon: 126.9780 }; // 위치 못 받을 때 대체값
 
     if (!navigator.geolocation) {
         loadWeather(fallback.lat, fallback.lon);

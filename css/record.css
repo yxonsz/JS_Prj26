@@ -221,6 +221,46 @@ main {
     color: #94683a;
 }
 
+/* ===== 하단 메뉴 =====
+   - 4칸으로 균등하게 나눠서, 어느 화면에서도 아이콘 위치가 똑같도록 고정
+   - 지금 보고 있는 화면의 메뉴는 아이콘·글자를 더 진하게
+   - 누르는 동안에는 한 번 더 진하게 */
+.nav-item {
+    flex: 1;
+    align-self: stretch;
+    justify-content: center;
+    padding: 0;
+    transition: color 0.15s ease, filter 0.15s ease, transform 0.1s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.nav-item.active {
+    color: #5c3b1f;
+    font-weight: bold;
+}
+
+.nav-item.active img.nav-icon {
+    filter: brightness(0.7);
+}
+
+.nav-item:active {
+    color: #5c3b1f;
+    filter: brightness(0.8);
+    transform: scale(0.94);
+}
+
+/* 화면마다 스크롤바가 생기고 사라져서 내용이 좌우로 움직이는 것을 막음 */
+html {
+    scrollbar-gutter: stable;
+}
+
+@supports not (scrollbar-gutter: stable) {
+    html {
+        overflow-y: scroll;
+    }
+}
+
+
 .modal-overlay {
     width: 100%;
     height: 100%;

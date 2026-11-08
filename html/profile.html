@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="../css/profile.css">
 </head>
 <body>
-    <script src="../js/profile.js" defer></script>
+    <script type="module" src="../js/profile.js"></script>
     <div class="profile-app">
         <div class="profile-header">
             <h1>🐾 오늘 산책해?</h1>
@@ -35,7 +35,7 @@
                         <div><span class="label">이름</span><span id="view-name">초코</span></div>
                         <div><span class="label">견종</span><span id="view-breed">푸들</span></div>
                         <div><span class="label">나이</span><span class="detail-value"><span id="view-age">3</span>살</span></div>
-                        <div><span class="label">몸무게</span><span class="detail-value"><span id="view-weight">4.5</span>kg</span></div>
+                        <div><span class="label">몸무게</span><span class="detail-value"><span id="view-weight">입력안함</span><span id="view-weight-unit" hidden>kg</span></span></div>
                     </div>
                     <button class="edit-button" id="edit-button" type="button">정보 수정하기 ✎</button>
                 </div>
@@ -57,7 +57,7 @@
                     </div>
                     <div class="field full-field">
                         <label for="weight">몸무게 (kg)</label>
-                        <input id="weight" name="weight" type="number" min="0" step="0.1" value="4.5" required>
+                        <input id="weight" name="weight" type="number" min="0" step="0.1" placeholder="입력안함">
                     </div>
                     <button class="save-button" type="submit">정보 저장하기 ✓</button>
                 </form>

@@ -6,9 +6,10 @@
   <title>오늘 산책해? - 로그인 및 회원가입</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/auth.css">
+
 </head>
 <body>
-  <script src="js/auth.js"></script>
+  <script type="module" src="js/auth.js"></script>
   <div class="mobile-container">
     
     <!-- ================= 1. 로그인 화면 ================= -->
@@ -41,13 +42,16 @@
 
     <!-- ================= 2. 회원가입 화면 ================= -->
     <section id="signup-view" class="auth-card">
-      <div class="header-nav">
-        <button id="go-to-login" class="btn-back">‹</button>
-        <h2>회원가입</h2>
-      </div>
-
+      <!-- 뒤로가기(<) 아이콘 + 반가워요 : id="go-to-login" 은 기존 auth.js 의 로그인 화면 이동 기능을 그대로 사용 -->
       <div class="welcome-text">
-        <h3>반가워요!</h3>
+        <div class="welcome-head">
+          <button type="button" id="go-to-login" class="btn-back" aria-label="로그인 화면으로 돌아가기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 5 8 12 15 19"></polyline>
+            </svg>
+          </button>
+          <h3>반가워요!</h3>
+        </div>
         <p>우리 아이 산책을 시작해볼까요? 🐾</p>
       </div>
 
@@ -82,7 +86,7 @@
 
         <!-- 반려견 견종 -->
         <div class="input-group">
-          <label for="dog-type"> 반려견 종류 </label>
+          <label for="dog-type">반려견 종류</label>
           <input type="text" id="dog-type" placeholder="예: 말티즈, 골든 리트리버" required>
         </div>
 

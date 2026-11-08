@@ -1,11 +1,29 @@
+import { supabase } from './supabase.js';
+import { getLoginUser, getDogId, checkBadgesInDB } from './db.js';
+
 var records = [];
 var selectedIndex = -1;
 var rating = 5;
 
-window.onload = function() {
-    loadRecords();
-    showRecords();
+// 처음 켰을 때 보여줄 예시 기록들
+var sampleRecords = [
+    {
+        datetime: "2023-10-25T17:30",
+        duration: 30,
+        place: "동네 멍멍공원",
+        memo: "비 오기 전에 후딱 다녀왔어요.",
+        rating: 5,
+    },
+    {
+        datetime: "2023-10-24T20:00",
+        duration: 15,
+        place: "아파트 단지 산책로",
+        memo: "바람이 조금 불어서 짧게 산책했어요.",
+        rating: 3,
+    }
+];
 
+window.onload = async function() {
     document.getElementById("open-add-btn").onclick = function() {
         openForm();
     };
@@ -44,9 +62,50 @@ window.onload = function() {
         saveRecord();
         return false;
     };
+
+    // 로그인한 계정의 기록을 DB에서 불러와서 보여줍니다.
+    await loadRecords();
+    showRecords();
 };
 
-function loadRecords() {
+async function loadRecords() {
+    var user = await getLoginUser();
+
+    // 로그인한 상태면 그 계정의 기록만 DB에서 불러옵니다.
+    if (user) {
+        var result = await supabase
+            .from("walk_records")
+            .select("id, title, walk_date, walk_time, duration, place, memo, rating")
+            .eq("user_id", user.id)
+            .order("walk_date", { ascending: false })
+            .order("walk_time", { ascending: false });
+
+        records = [];
+
+        if (result.error) {
+            console.error("DB 기록 불러오기 실패:", result.error);
+            return;
+        }
+
+        for (var n = 0; n < result.data.length; n++) {
+            var row = result.data[n];
+
+            records.push({
+                id: row.id,
+                datetime: row.walk_date + "T" + String(row.walk_time).slice(0, 5),
+                duration: row.duration,
+                title: row.title || ((row.place || "우리 동네") + " 산책"),
+                place: row.place,
+                memo: row.memo || "",
+                rating: row.rating,
+                badge: getBadge(row.rating)
+            });
+        }
+
+        saveRecords();
+        return;
+    }
+
     var data = localStorage.getItem("walkRecords");
 
     // 저장된 기록이 없으면 빈 목록으로 시작합니다.
@@ -66,6 +125,94 @@ function loadRecords() {
 
 function saveRecords() {
     localStorage.setItem("walkRecords", JSON.stringify(records));
+}
+
+// ===== Supabase DB 저장 =====
+// walk_records 테이블에 저장합니다. 로그인하지 않았으면 DB 저장만 건너뜁니다.
+// (배지 문구는 DB에 컬럼이 없어서 저장하지 않고, 별점으로 다시 만들어 보여줍니다.)
+async function saveRecordToDB(record) {
+    try {
+        var user = await getLoginUser();
+
+        if (!user) {
+            console.warn("로그인하지 않아 DB에 저장하지 못했습니다.");
+            return;
+        }
+
+        // "2023-10-25T17:30" -> 날짜 / 시간으로 나눠서 저장
+        var parts = String(record.datetime).split("T");
+
+        var row = {
+            title: record.title,
+            walk_date: parts[0],
+            walk_time: parts[1],
+            duration: Number(record.duration),
+            place: record.place,
+            memo: record.memo,
+            rating: Number(record.rating)
+        };
+
+        if (record.id) {
+            // 이미 DB에 있는 기록이면 수정
+            var updateResult = await supabase
+                .from("walk_records")
+                .update(row)
+                .eq("id", record.id);
+
+            if (updateResult.error) {
+                console.error("DB 수정 실패:", updateResult.error);
+                return;
+            }
+        } else {
+            // 새 기록이면 추가하고, 받아온 id를 기록에 붙여둠
+            var dogId = await getDogId(user);
+
+            if (!dogId) {
+                console.error("반려견 정보를 찾지 못해 DB에 저장하지 못했습니다.");
+                return;
+            }
+
+            row.user_id = user.id;
+            row.dog_id = dogId;
+
+            var insertResult = await supabase
+                .from("walk_records")
+                .insert(row)
+                .select("id")
+                .single();
+
+            if (insertResult.error) {
+                console.error("DB 저장 실패:", insertResult.error);
+                return;
+            }
+
+            record.id = insertResult.data.id;
+            saveRecords();
+        }
+
+        await checkBadgesInDB(user.id);
+    } catch (err) {
+        console.error("DB 저장 중 오류:", err);
+    }
+}
+
+async function deleteRecordFromDB(record) {
+    if (!record || !record.id) {
+        return;
+    }
+
+    try {
+        var deleteResult = await supabase
+            .from("walk_records")
+            .delete()
+            .eq("id", record.id);
+
+        if (deleteResult.error) {
+            console.error("DB 삭제 실패:", deleteResult.error);
+        }
+    } catch (err) {
+        console.error("DB 삭제 중 오류:", err);
+    }
 }
 
 function showRecords() {
@@ -291,6 +438,7 @@ function saveRecord() {
 
     // index가 -1이 아니면 수정, 아니면 새로 추가
     if (index >= 0) {
+        record.id = records[index].id;
         records[index] = record;
     } else {
         records.unshift(record);
@@ -299,6 +447,9 @@ function saveRecord() {
     saveRecords();
     showRecords();
     closeForm();
+
+    // DB에도 저장
+    saveRecordToDB(record);
 }
 
 function editRecord() {
@@ -322,9 +473,17 @@ function editRecord() {
 
 function deleteRecord() {
     if (selectedIndex >= 0) {
+        var deletedRecord = records[selectedIndex];
+
         records.splice(selectedIndex, 1);
         saveRecords();
         showRecords();
         closeDetail();
+
+        // DB에서도 삭제
+        deleteRecordFromDB(deletedRecord);
     }
 }
+
+// 카드의 onclick='openDetail(..)'에서 쓸 수 있게 전역으로 등록
+window.openDetail = openDetail;
