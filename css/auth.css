@@ -16,6 +16,12 @@
   display: flex;
 }
 
+#signup-view {
+  flex-shrink: 0;
+  justify-content: flex-start;
+  padding-top: 24px;
+}
+
 /* 폼 컨텐츠 부분 */
 .logo-area, 
 .header-nav, 
@@ -131,6 +137,22 @@
 
 .input-with-btn input {
   flex: 1;
+}
+
+.field-message {
+  display: none;
+  margin: 0;
+  font-size: 12px;
+}
+
+.field-message.error {
+  display: block;
+  color: #d14343;
+}
+
+.field-message.success {
+  display: block;
+  color: #32805a;
 }
 
 /* 버튼 스타일 */

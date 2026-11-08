@@ -2,24 +2,6 @@ var records = [];
 var selectedIndex = -1;
 var rating = 5;
 
-// 처음 켰을 때 보여줄 예시 기록들
-var sampleRecords = [
-    {
-        datetime: "2023-10-25T17:30",
-        duration: 30,
-        place: "동네 멍멍공원",
-        memo: "비 오기 전에 후딱 다녀왔어요.",
-        rating: 5,
-    },
-    {
-        datetime: "2023-10-24T20:00",
-        duration: 15,
-        place: "아파트 단지 산책로",
-        memo: "바람이 조금 불어서 짧게 산책했어요.",
-        rating: 3,
-    }
-];
-
 window.onload = function() {
     loadRecords();
     showRecords();
@@ -67,10 +49,9 @@ window.onload = function() {
 function loadRecords() {
     var data = localStorage.getItem("walkRecords");
 
-    // 저장된게 없으면 예시 데이터로 시작
+    // 저장된 기록이 없으면 빈 목록으로 시작합니다.
     if (data == null) {
-        records = sampleRecords;
-        saveRecords();
+        records = [];
     } else {
         records = JSON.parse(data);
     }
