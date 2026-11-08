@@ -115,8 +115,62 @@ button { cursor: pointer; }
 .save-button { margin-top: 0; background: var(--profile-brown); color: #fff; box-shadow: 0 3px 5px rgba(70, 43, 24, .2); }
 .save-button span { margin-left: 4px; font-size: 18px; }
 
+/* 로그아웃 버튼 */
+.logout-button {
+    width: 100%;
+    height: 49px;
+    margin-top: 24px;
+    border: 0;
+    border-radius: 13px;
+    background: #fff0ed;
+    color: #bd5d4f;
+    font-weight: bold;
+    -webkit-tap-highlight-color: transparent;
+    transition: filter 0.15s ease, transform 0.1s ease;
+}
+.logout-button:active { filter: brightness(0.94); transform: scale(0.98); }
+
 .bottom-nav { position: fixed; bottom: 0; left: 50%; z-index: 100; width: min(100%, 430px); height: 64px; padding-bottom: env(safe-area-inset-bottom); transform: translateX(-50%); display: flex; align-items: center; justify-content: space-around; border-top: 2px solid var(--profile-line); background: rgba(255,253,249,.98); }
 .nav-item { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: transparent; color: #c4a98b; font-size: 18px; line-height: normal; }
 .nav-item img.nav-icon { width: 30px; height: 30px; }
 .nav-item span { font-size: 10px; }
 .nav-item.active { color: #94683a; }
+
+/* ===== 하단 메뉴 =====
+   - 4칸으로 균등하게 나눠서, 어느 화면에서도 아이콘 위치가 똑같도록 고정
+   - 지금 보고 있는 화면의 메뉴는 아이콘·글자를 더 진하게
+   - 누르는 동안에는 한 번 더 진하게 */
+.nav-item {
+    flex: 1;
+    align-self: stretch;
+    justify-content: center;
+    padding: 0;
+    transition: color 0.15s ease, filter 0.15s ease, transform 0.1s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.nav-item.active {
+    color: #5c3b1f;
+    font-weight: bold;
+}
+
+.nav-item.active img.nav-icon {
+    filter: brightness(0.7);
+}
+
+.nav-item:active {
+    color: #5c3b1f;
+    filter: brightness(0.8);
+    transform: scale(0.94);
+}
+
+/* 화면마다 스크롤바가 생기고 사라져서 내용이 좌우로 움직이는 것을 막음 */
+html {
+    scrollbar-gutter: stable;
+}
+
+@supports not (scrollbar-gutter: stable) {
+    html {
+        overflow-y: scroll;
+    }
+}

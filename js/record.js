@@ -1,5 +1,5 @@
 import { supabase } from './supabase.js';
-import { getLoginUser, getDogId } from './db.js';
+import { getLoginUser, getDogId, checkBadgesInDB } from './db.js';
 
 var records = [];
 var selectedIndex = -1;
@@ -23,10 +23,7 @@ var sampleRecords = [
     }
 ];
 
-window.onload = function() {
-    loadRecords();
-    showRecords();
-
+window.onload = async function() {
     document.getElementById("open-add-btn").onclick = function() {
         openForm();
     };
@@ -65,9 +62,50 @@ window.onload = function() {
         saveRecord();
         return false;
     };
+
+    // 로그인한 계정의 기록을 DB에서 불러와서 보여줍니다.
+    await loadRecords();
+    showRecords();
 };
 
-function loadRecords() {
+async function loadRecords() {
+    var user = await getLoginUser();
+
+    // 로그인한 상태면 그 계정의 기록만 DB에서 불러옵니다.
+    if (user) {
+        var result = await supabase
+            .from("walk_records")
+            .select("id, title, walk_date, walk_time, duration, place, memo, rating")
+            .eq("user_id", user.id)
+            .order("walk_date", { ascending: false })
+            .order("walk_time", { ascending: false });
+
+        records = [];
+
+        if (result.error) {
+            console.error("DB 기록 불러오기 실패:", result.error);
+            return;
+        }
+
+        for (var n = 0; n < result.data.length; n++) {
+            var row = result.data[n];
+
+            records.push({
+                id: row.id,
+                datetime: row.walk_date + "T" + String(row.walk_time).slice(0, 5),
+                duration: row.duration,
+                title: row.title || ((row.place || "우리 동네") + " 산책"),
+                place: row.place,
+                memo: row.memo || "",
+                rating: row.rating,
+                badge: getBadge(row.rating)
+            });
+        }
+
+        saveRecords();
+        return;
+    }
+
     var data = localStorage.getItem("walkRecords");
 
     // 저장된게 없으면 예시 데이터로 시작
@@ -92,7 +130,7 @@ function saveRecords() {
 
 // ===== Supabase DB 저장 =====
 // walk_records 테이블에 저장합니다. 로그인하지 않았으면 DB 저장만 건너뜁니다.
-// (제목/배지 문구는 DB에 컬럼이 없어서 저장하지 않습니다.)
+// (배지 문구는 DB에 컬럼이 없어서 저장하지 않고, 별점으로 다시 만들어 보여줍니다.)
 async function saveRecordToDB(record) {
     try {
         var user = await getLoginUser();
@@ -106,6 +144,7 @@ async function saveRecordToDB(record) {
         var parts = String(record.datetime).split("T");
 
         var row = {
+            title: record.title,
             walk_date: parts[0],
             walk_time: parts[1],
             duration: Number(record.duration),
@@ -174,109 +213,6 @@ async function deleteRecordFromDB(record) {
         }
     } catch (err) {
         console.error("DB 삭제 중 오류:", err);
-    }
-}
-
-// 산책 기록이 저장된 뒤 뱃지 조건을 확인하고, 새로 달성한 뱃지를 user_badges에 저장합니다.
-async function checkBadgesInDB(userId) {
-    var recordResult = await supabase
-        .from("walk_records")
-        .select("walk_date, duration")
-        .eq("user_id", userId);
-
-    if (recordResult.error) {
-        console.error("뱃지 확인용 기록 조회 실패:", recordResult.error);
-        return;
-    }
-
-    var rows = recordResult.data;
-    var totalCount = rows.length;
-    var totalMinutes = 0;
-    var dateMap = {};
-
-    for (var i = 0; i < rows.length; i++) {
-        totalMinutes = totalMinutes + rows[i].duration;
-        dateMap[rows[i].walk_date] = true;
-    }
-
-    // 가장 길게 이어진 연속 산책 일수 계산
-    var dates = Object.keys(dateMap).sort();
-    var maxStreak = 0;
-    var streak = 0;
-    var prevTime = null;
-
-    for (var j = 0; j < dates.length; j++) {
-        var currentTime = new Date(dates[j] + "T00:00:00Z").getTime();
-
-        if (prevTime != null && currentTime - prevTime == 86400000) {
-            streak = streak + 1;
-        } else {
-            streak = 1;
-        }
-
-        if (streak > maxStreak) {
-            maxStreak = streak;
-        }
-
-        prevTime = currentTime;
-    }
-
-    var badgeResult = await supabase
-        .from("badges")
-        .select("id, name, condition");
-
-    var ownedResult = await supabase
-        .from("user_badges")
-        .select("badge_id")
-        .eq("user_id", userId);
-
-    if (badgeResult.error || ownedResult.error) {
-        console.error("뱃지 조회 실패:", badgeResult.error || ownedResult.error);
-        return;
-    }
-
-    var owned = {};
-
-    for (var k = 0; k < ownedResult.data.length; k++) {
-        owned[ownedResult.data[k].badge_id] = true;
-    }
-
-    var newBadges = [];
-
-    for (var n = 0; n < badgeResult.data.length; n++) {
-        var badge = badgeResult.data[n];
-        var value = 0;
-
-        if (owned[badge.id]) {
-            continue;
-        }
-
-        if (badge.name == "첫 산책" || badge.name == "50회 산책") {
-            value = totalCount;
-        }
-        else if (badge.name == "7일 연속 산책") {
-            value = maxStreak;
-        }
-        else if (badge.name == "10시간 달성") {
-            value = totalMinutes;
-        }
-        else {
-            continue;
-        }
-
-        if (value >= badge.condition) {
-            newBadges.push({ user_id: userId, badge_id: badge.id });
-        }
-    }
-
-    if (newBadges.length > 0) {
-        var insertBadgeResult = await supabase
-            .from("user_badges")
-            .insert(newBadges);
-
-        if (insertBadgeResult.error) {
-            console.error("뱃지 저장 실패:", insertBadgeResult.error);
-        }
     }
 }
 

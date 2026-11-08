@@ -13,19 +13,40 @@ export async function getLoginUser() {
     return null;
 }
 
-// dogs.size(소형/중형/대형)는 필수 값이라 몸무게로 정합니다.
-export function getDogSize(weight) {
-    var kg = Number(weight);
+// dogs.size(소형/중형/대형)는 필수 값입니다.
+// 몸무게가 있으면 몸무게로, 입력하지 않았으면 견종 이름으로 정합니다.
+export function getDogSize(weight, breed) {
+    if (weight !== null && weight !== undefined && weight !== '' && !isNaN(Number(weight))) {
+        var kg = Number(weight);
 
-    if (kg < 10) {
-        return '소형';
+        if (kg < 10) {
+            return '소형';
+        }
+
+        if (kg < 25) {
+            return '중형';
+        }
+
+        return '대형';
     }
 
-    if (kg < 25) {
-        return '중형';
+    var name = breed || '';
+    var smallBreeds = ['말티즈', '푸들', '포메', '비숑', '치와와', '시츄', '닥스훈트'];
+    var largeBreeds = ['골든', '허스키', '사모예드'];
+
+    for (var i = 0; i < smallBreeds.length; i++) {
+        if (name.indexOf(smallBreeds[i]) >= 0) {
+            return '소형';
+        }
     }
 
-    return '대형';
+    for (var j = 0; j < largeBreeds.length; j++) {
+        if (name.indexOf(largeBreeds[j]) >= 0) {
+            return '대형';
+        }
+    }
+
+    return '중형';
 }
 
 // 같은 시점에 여러 번 불러도 반려견이 중복으로 만들어지지 않게 합니다.
@@ -88,7 +109,7 @@ async function findOrCreateDog(user) {
             return found.data[0].id;
         }
 
-        // 회원가입 정보가 없으면 프로필 화면의 기본값(초코 / 푸들 / 3살 / 4.5kg)으로 등록합니다.
+        // 회원가입 정보가 없으면 프로필 화면의 기본값(초코 / 푸들 / 3살)으로 등록합니다.
         // 회원가입 때 입력한 정보(user_metadata)를 가장 먼저 사용합니다.
         var meta = user.user_metadata || {};
         var name = meta.dog_name || localStorage.getItem('dogName') || '초코';
@@ -96,7 +117,8 @@ async function findOrCreateDog(user) {
         var ageText = meta.dog_age != null ? meta.dog_age : localStorage.getItem('dogAge');
         var weightText = localStorage.getItem('dogWeight');
         var age = ageText == null ? 3 : Number(ageText);
-        var weight = weightText == null ? 4.5 : Number(weightText);
+        // 몸무게는 입력한 적이 없으면 비워 둡니다 (화면에는 "입력안함"으로 표시).
+        var weight = (weightText == null || weightText === '') ? null : Number(weightText);
 
         var created = await supabase
             .from('dogs')
@@ -104,7 +126,7 @@ async function findOrCreateDog(user) {
                 user_id: user.id,
                 name: name,
                 breed: breed,
-                size: getDogSize(weight),
+                size: getDogSize(weight, breed),
                 age: age,
                 weight: weight
             })
@@ -120,5 +142,108 @@ async function findOrCreateDog(user) {
     } catch (err) {
         console.error('반려견 조회/등록 중 오류:', err);
         return null;
+    }
+}
+
+// 산책 기록이 저장된 뒤 뱃지 조건을 확인하고, 새로 달성한 뱃지를 user_badges에 저장합니다.
+export async function checkBadgesInDB(userId) {
+    var recordResult = await supabase
+        .from("walk_records")
+        .select("walk_date, duration")
+        .eq("user_id", userId);
+
+    if (recordResult.error) {
+        console.error("뱃지 확인용 기록 조회 실패:", recordResult.error);
+        return;
+    }
+
+    var rows = recordResult.data;
+    var totalCount = rows.length;
+    var totalMinutes = 0;
+    var dateMap = {};
+
+    for (var i = 0; i < rows.length; i++) {
+        totalMinutes = totalMinutes + rows[i].duration;
+        dateMap[rows[i].walk_date] = true;
+    }
+
+    // 가장 길게 이어진 연속 산책 일수 계산
+    var dates = Object.keys(dateMap).sort();
+    var maxStreak = 0;
+    var streak = 0;
+    var prevTime = null;
+
+    for (var j = 0; j < dates.length; j++) {
+        var currentTime = new Date(dates[j] + "T00:00:00Z").getTime();
+
+        if (prevTime != null && currentTime - prevTime == 86400000) {
+            streak = streak + 1;
+        } else {
+            streak = 1;
+        }
+
+        if (streak > maxStreak) {
+            maxStreak = streak;
+        }
+
+        prevTime = currentTime;
+    }
+
+    var badgeResult = await supabase
+        .from("badges")
+        .select("id, name, condition");
+
+    var ownedResult = await supabase
+        .from("user_badges")
+        .select("badge_id")
+        .eq("user_id", userId);
+
+    if (badgeResult.error || ownedResult.error) {
+        console.error("뱃지 조회 실패:", badgeResult.error || ownedResult.error);
+        return;
+    }
+
+    var owned = {};
+
+    for (var k = 0; k < ownedResult.data.length; k++) {
+        owned[ownedResult.data[k].badge_id] = true;
+    }
+
+    var newBadges = [];
+
+    for (var n = 0; n < badgeResult.data.length; n++) {
+        var badge = badgeResult.data[n];
+        var value = 0;
+
+        if (owned[badge.id]) {
+            continue;
+        }
+
+        if (badge.name == "첫 산책" || badge.name == "50회 산책") {
+            value = totalCount;
+        }
+        else if (badge.name == "7일 연속 산책") {
+            value = maxStreak;
+        }
+        else if (badge.name == "10시간 달성") {
+            value = totalMinutes;
+        }
+        else {
+            continue;
+        }
+
+        if (value >= badge.condition) {
+            newBadges.push({ user_id: userId, badge_id: badge.id });
+        }
+    }
+
+    if (newBadges.length > 0) {
+        var insertBadgeResult = await supabase
+            .from("user_badges")
+            .insert(newBadges);
+
+        if (insertBadgeResult.error) {
+            console.error("뱃지 저장 실패:", insertBadgeResult.error);
+        }
     }
 }

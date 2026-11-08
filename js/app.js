@@ -34,6 +34,10 @@ window.onload = async function() {
         localStorage.setItem('dogName', dog.name);
         localStorage.setItem('dogBreed', dog.breed);
         localStorage.setItem('dogAge', dog.age);
-        localStorage.setItem('dogWeight', dog.weight);
+        if (dog.weight != null) {
+            localStorage.setItem('dogWeight', dog.weight);
+        } else {
+            localStorage.removeItem('dogWeight');
+        }
     }
 };

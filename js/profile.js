@@ -15,12 +15,25 @@ function showDog(name, breed, age, weight) {
     document.getElementById('view-name').textContent = name;
     document.getElementById('view-breed').textContent = breed;
     document.getElementById('view-age').textContent = age;
-    document.getElementById('view-weight').textContent = weight;
 
     document.getElementById('name').value = name;
     document.getElementById('breed').value = breed;
     document.getElementById('age').value = age;
-    document.getElementById('weight').value = weight;
+
+    showWeight(weight);
+}
+
+// 몸무게를 보여줍니다. 입력한 적이 없으면 "입력안함"으로 표시합니다.
+function showWeight(weight) {
+    var hasWeight = weight !== null && weight !== undefined && weight !== '';
+    var unit = document.getElementById('view-weight-unit');
+
+    document.getElementById('view-weight').textContent = hasWeight ? weight : '입력안함';
+    document.getElementById('weight').value = hasWeight ? weight : '';
+
+    if (unit) {
+        unit.hidden = !hasWeight;
+    }
 }
 
 // 사진 보여주기 (주소가 없으면 기본 이미지)
@@ -42,7 +55,7 @@ var savedWeight = localStorage.getItem('dogWeight');
 var savedPhoto = localStorage.getItem('dogPhoto');
 
 if (savedName != null) {
-    showDog(savedName, savedBreed || '', savedAge || '', savedWeight || '4.5');
+    showDog(savedName, savedBreed || '', savedAge || '', savedWeight || '');
 } else {
     showDog('', '', '', '');
 }
@@ -56,7 +69,7 @@ async function loadDogFromDB() {
     if (!dog) {
         // 로그인하지 않았거나 불러오지 못했을 때만 기본값 표시
         if (savedName == null) {
-            showDog('초코', '푸들', '3', '4.5');
+            showDog('초코', '푸들', '3', '');
         }
         return;
     }
@@ -67,7 +80,11 @@ async function loadDogFromDB() {
     localStorage.setItem('dogName', dog.name);
     localStorage.setItem('dogBreed', dog.breed);
     localStorage.setItem('dogAge', dog.age);
-    localStorage.setItem('dogWeight', dog.weight);
+    if (dog.weight != null) {
+        localStorage.setItem('dogWeight', dog.weight);
+    } else {
+        localStorage.removeItem('dogWeight');
+    }
 
     if (dog.photo_url) {
         localStorage.setItem('dogPhoto', dog.photo_url);
@@ -129,27 +146,80 @@ editPanel.onsubmit = function() {
     var age = document.getElementById('age').value;
     var weight = document.getElementById('weight').value;
 
-    if (name == '' || breed == '' || age == '' || weight == '') {
+    if (name == '' || breed == '' || age == '') {
         return false;
     }
 
     localStorage.setItem('dogName', name);
     localStorage.setItem('dogBreed', breed);
     localStorage.setItem('dogAge', age);
-    localStorage.setItem('dogWeight', weight);
+    if (weight == '') {
+        localStorage.removeItem('dogWeight');
+    } else {
+        localStorage.setItem('dogWeight', weight);
+    }
 
     saveProfileToDB(name, breed, age, weight);
 
     document.getElementById('view-name').textContent = name;
     document.getElementById('view-breed').textContent = breed;
     document.getElementById('view-age').textContent = age;
-    document.getElementById('view-weight').textContent = weight;
+    showWeight(weight);
 
     editPanel.hidden = true;
     viewPanel.hidden = false;
 
     return false;
 };
+
+// ===== 로그아웃 =====
+// 프로필 메뉴 맨 아래에 로그아웃 버튼을 붙입니다.
+var profileSection = document.querySelector('.profile-section');
+
+if (profileSection) {
+    var logoutButton = document.createElement('button');
+
+    logoutButton.type = 'button';
+    logoutButton.id = 'logout-button';
+    logoutButton.className = 'logout-button';
+    logoutButton.textContent = '로그아웃';
+
+    profileSection.appendChild(logoutButton);
+
+    logoutButton.onclick = async function() {
+        logoutButton.disabled = true;
+
+        try {
+            // 이 기기의 로그인만 해제합니다. 서버 응답이 늦어도 3초 뒤에는 다음으로 넘어갑니다.
+            await Promise.race([
+                supabase.auth.signOut({ scope: 'local' }),
+                new Promise(function(resolve) { setTimeout(resolve, 3000); })
+            ]);
+        } catch (err) {
+            console.error('로그아웃 중 오류:', err);
+        }
+
+        // 로그인 정보가 이 브라우저에 남아 있지 않도록 한 번 더 지웁니다.
+        var keys = Object.keys(localStorage);
+
+        for (var i = 0; i < keys.length; i++) {
+            if (keys[i].indexOf('sb-') == 0 && keys[i].indexOf('-auth-token') > 0) {
+                localStorage.removeItem(keys[i]);
+            }
+        }
+
+        // 다른 계정으로 로그인했을 때 이전 반려견 정보가 섞이지 않게 비웁니다.
+        localStorage.removeItem('dogName');
+        localStorage.removeItem('dogBreed');
+        localStorage.removeItem('dogAge');
+        localStorage.removeItem('dogWeight');
+        localStorage.removeItem('dogPhoto');
+        localStorage.removeItem('walkRecords');
+
+        // 로그인 화면으로 이동
+        window.location.replace('../index.html');
+    };
+}
 
 // ===== Supabase DB 저장 =====
 // dogs 테이블(사진은 dog-photos 저장소)에 저장합니다.
@@ -169,14 +239,16 @@ async function saveProfileToDB(name, breed, age, weight) {
             return;
         }
 
+        var weightValue = (weight === '' || weight == null) ? null : Number(weight);
+
         var result = await supabase
             .from('dogs')
             .update({
                 name: name,
                 breed: breed,
-                size: getDogSize(weight),
+                size: getDogSize(weightValue, breed),
                 age: Number(age),
-                weight: Number(weight)
+                weight: weightValue
             })
             .eq('id', dogId);
 

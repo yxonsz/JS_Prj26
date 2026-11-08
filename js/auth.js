@@ -133,7 +133,7 @@ window.onload = function() {
                 var signupResult = await supabase.auth.signUp({
                     email: email,
                     password: password,
-                    options: { data: { dog_name: dogName } }
+                    options: { data: { dog_name: dogName, dog_breed: dogBreed, dog_age: Number(dogAge) } }
                 });
 
                 if (signupResult.error) {
